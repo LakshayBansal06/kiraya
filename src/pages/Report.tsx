@@ -125,7 +125,7 @@ export default function ReportPage() {
 
   const visible = useMemo(() => {
     const base: Severity[] = settings.showFair ? ['red', 'amber', 'green', 'info'] : ['red', 'amber']
-    return new Set<Severity>(filter === 'all' ? base : filter === 'green' ? ['green', 'info'] : [filter])
+    return new Set<Severity>(filter === 'all' ? base : [filter])
   }, [filter, settings.showFair])
 
   const shown = useMemo(() => report?.findings.filter((f) => visible.has(f.severity)) ?? [], [report, visible])
@@ -195,7 +195,7 @@ export default function ReportPage() {
   const asks = report.findings.filter((f) => (f.severity === 'red' || f.severity === 'amber') && f.ask).length
   const total = report.counts.red + report.counts.amber + report.counts.green || 1
   const countFor = (s: 'all' | Severity) =>
-    s === 'all' ? report.findings.filter((f) => settings.showFair || f.severity === 'red' || f.severity === 'amber').length : s === 'green' ? report.counts.green + report.counts.info : report.counts[s]
+    s === 'all' ? report.findings.filter((f) => settings.showFair || f.severity === 'red' || f.severity === 'amber').length : report.counts[s]
   const created = new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(report.createdAt))
 
   const downloadLetter = () => {
