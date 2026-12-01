@@ -1,0 +1,43 @@
+{
+  "name": "kiraya",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint --deny-warnings",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "eval": "tsx eval/run.ts",
+    "kb:embed": "tsx eval/embed-kb.ts",
+    "typecheck": "tsc -b",
+    "e2e": "playwright test",
+    "check": "oxlint --deny-warnings && tsc -b && vitest run && playwright test"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "@mlc-ai/web-llm": "^0.2.89",
+    "mammoth": "^1.13.0",
+    "motion": "^14.14.0",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "tsx": "^4.23.15",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "description": "Indian rent agreement checker: clause risk flags grounded in state tenancy law, with hybrid retrieval and an open benchmark."
+}

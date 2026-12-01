@@ -1,0 +1,36 @@
+{"id":"q01","state":"MH","q":"Does my 11 month leave and licence agreement in Mumbai need to be registered?","relevant":["mh-55"]}
+{"id":"q02","state":"KA","q":"Is registration compulsory for an 11 month rent agreement in Bangalore?","relevant":["reg-17","tpa-107"]}
+{"id":"q03","state":"DL","q":"My lease is for three years. What happens if it is not registered?","relevant":["reg-49","reg-17","tpa-107"]}
+{"id":"q04","state":"MH","q":"Can the owner switch off electricity and water because I paid rent late?","relevant":["mh-29"]}
+{"id":"q05","state":"DL","q":"Landlord cut off water supply to force me out","relevant":["dl-45","tpa-108-quiet"]}
+{"id":"q06","state":"KA","q":"landlord disconnected power supply","relevant":["tpa-108-quiet","ica-23"]}
+{"id":"q07","state":"KA","q":"Is a ten month security deposit legal in Bengaluru?","relevant":["ka-deposit-practice","mta-11"]}
+{"id":"q08","state":"DL","q":"How much security deposit can a landlord ask for?","relevant":["mta-11"]}
+{"id":"q09","state":"MH","q":"Licensor says the whole deposit will be forfeited if I leave early","relevant":["ica-74"]}
+{"id":"q10","state":"KA","q":"owner deducts painting charges from deposit every time","relevant":["tpa-108-repairs"]}
+{"id":"q11","state":"DL","q":"How many days notice does a tenant need to give if the agreement says nothing?","relevant":["tpa-106"]}
+{"id":"q12","state":"MH","q":"Can the licensor ask me to vacate without any notice?","relevant":["tpa-106","tpa-111"]}
+{"id":"q13","state":"DL","q":"How much can rent be increased in Delhi?","relevant":["dl-6a","mta-9"]}
+{"id":"q14","state":"KA","q":"rent hike at owner's discretion every year","relevant":["mta-9"]}
+{"id":"q15","state":"DL","q":"Does the Delhi Rent Control Act apply to my flat with rent of 30000?","relevant":["dl-3c"]}
+{"id":"q16","state":"KA","q":"Which law governs my rental agreement in Karnataka?","relevant":["ka-2-3","tpa-105"]}
+{"id":"q17","state":"MH","q":"What is the penalty if the licensee overstays after the licence expires?","relevant":["mh-24"]}
+{"id":"q18","state":"KA","q":"tenant did not vacate after the lease ended and landlord accepted rent","relevant":["tpa-116"]}
+{"id":"q19","state":"DL","q":"Can the landlord lock the flat and throw out my belongings?","relevant":["tpa-111","dl-14"]}
+{"id":"q20","state":"MH","q":"Agreement says I cannot go to court for any dispute","relevant":["ica-28"]}
+{"id":"q21","state":"KA","q":"clause where tenant gives up all legal rights against owner","relevant":["ica-28","ica-23"]}
+{"id":"q22","state":"DL","q":"Can the landlord enter my flat whenever he wants?","relevant":["mta-entry","tpa-108-quiet"]}
+{"id":"q23","state":"MH","q":"Who pays for structural repairs, owner or tenant?","relevant":["tpa-108-repairs","mta-repairs"]}
+{"id":"q24","state":"KA","q":"landlord refuses to fix the leaking pipe, can I repair and deduct from rent?","relevant":["tpa-108-repairs","mta-repairs"]}
+{"id":"q25","state":"DL","q":"Is an agreement on plain paper without stamp valid as evidence?","relevant":["stamp-35"]}
+{"id":"q26","state":"MH","q":"stamp duty on leave and licence in Maharashtra","relevant":["mh-stamp"]}
+{"id":"q27","state":"KA","q":"stamp duty for rental agreement in Karnataka","relevant":["ka-stamp"]}
+{"id":"q28","state":"DL","q":"Can my landlord charge pagdi or premium on top of rent?","relevant":["dl-5"]}
+{"id":"q29","state":"MH","q":"Am I allowed to sublet a room to my friend?","relevant":["tpa-108-transfer"]}
+{"id":"q30","state":"KA","q":"late payment penalty of 1000 rupees per day","relevant":["ica-74"]}
+{"id":"q31","state":"DL","q":"Under what grounds can a tenant be evicted in Delhi?","relevant":["dl-14"]}
+{"id":"q32","state":"MH","q":"Difference between lease and leave and licence","relevant":["tpa-105"]}
+{"id":"q33","state":"KA","q":"double rent if tenant does not vacate on time","relevant":["mta-holdover","tpa-116"]}
+{"id":"q34","state":"DL","q":"When does a lease come to an end?","relevant":["tpa-111"]}
+{"id":"q35","state":"MH","q":"Does the tenant have to repaint the flat when leaving?","relevant":["tpa-108-repairs"]}
+{"id":"q36","state":"KA","q":"Does the tenancy need to be reported to a rent authority?","relevant":["mta-4"]}

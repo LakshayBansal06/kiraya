@@ -1,0 +1,32 @@
+name: Wrong flag
+description: Kiraya flagged a clause wrongly, or missed one.
+title: "Wrong flag: "
+labels: [wrong-flag]
+body:
+  - type: markdown
+    attributes:
+      value: The quickest route is the “Was this flag right?” control on the finding, which fills this in. Remove any names, addresses or ID numbers before posting.
+  - type: textarea
+    id: clause
+    attributes:
+      label: The clause
+    validations:
+      required: true
+  - type: dropdown
+    id: state
+    attributes:
+      label: State
+      options: [Maharashtra, Karnataka, Delhi]
+    validations:
+      required: true
+  - type: input
+    id: got
+    attributes:
+      label: What Kiraya said
+      placeholder: "Negotiate: Deposit of 6 months’ rent"
+  - type: input
+    id: expected
+    attributes:
+      label: What it should have said, and why
+    validations:
+      required: true

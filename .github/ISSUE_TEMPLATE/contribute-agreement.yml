@@ -1,0 +1,42 @@
+name: Contribute a real agreement
+description: Share anonymised, labelled clauses from a real rent agreement for the benchmark.
+title: "Real agreement: "
+labels: [real-agreement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Real agreements are the most valuable thing this project can receive.
+        In any Kiraya report, choose **Contribute to the benchmark**, correct the labels, then **Download .jsonl** and attach the file below (or paste it).
+        **Before submitting, read every line once more.** Remove anything that identifies a person or a home that the anonymiser missed.
+  - type: dropdown
+    id: state
+    attributes:
+      label: State
+      options: [Maharashtra, Karnataka, Delhi]
+    validations:
+      required: true
+  - type: textarea
+    id: clauses
+    attributes:
+      label: Labelled clauses (JSONL)
+      description: Attach the downloaded .jsonl file, or paste its contents.
+      render: json
+    validations:
+      required: true
+  - type: dropdown
+    id: labeller
+    attributes:
+      label: Who labelled these clauses?
+      options:
+        - The tenant or landlord, without legal training
+        - Someone with legal training (law student or lawyer)
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent
+      options:
+        - label: The clauses identify no person or property, and I agree to them being published under the MIT licence.
+          required: true

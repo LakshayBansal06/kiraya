@@ -1,0 +1,60 @@
+{"id":"v001","state":"MH","topic":"deposit","severity":"red","cite":"ica-74","text":"The interest free deposit of Rs. 80,000 paid by the Licensee is not refundable in any event whatsoever."}
+{"id":"v002","state":"KA","topic":"deposit","severity":"amber","cite":"mta-11","text":"A security deposit of Rs. 1,80,000 (six months' rent at Rs. 30,000 per month) is payable on signing."}
+{"id":"v003","state":"DL","topic":"deposit","severity":"green","cite":"mta-11","text":"The Tenant shall keep with the Landlord a refundable security of one month's rent."}
+{"id":"v004","state":"MH","topic":"deposit","severity":"amber","cite":"mta-11","text":"The licensee has paid a refundable deposit equal to four months' licence fee."}
+{"id":"v005","state":"KA","topic":"penalty","severity":"red","cite":"ica-74","text":"In case the tenant leaves before eleven months, the full deposit shall stand forfeited to the owner."}
+{"id":"v006","state":"DL","topic":"refund","severity":"amber","cite":"tpa-108-repairs","text":"A sum of Rs. 10,000 towards repainting shall be deducted from the security deposit at the end of the tenancy."}
+{"id":"v007","state":"MH","topic":"refund","severity":"amber","cite":"tpa-108-repairs","text":"The licensor shall be entitled to make deductions from the deposit at his absolute discretion for any damage."}
+{"id":"v008","state":"KA","topic":"refund","severity":"amber","cite":"mta-11","text":"The deposit shall be refunded within 45 days after the tenant hands over the keys."}
+{"id":"v009","state":"DL","topic":"refund","severity":"green","cite":"mta-11","text":"The landlord shall refund the security within 10 days of the tenant vacating, less any unpaid bills."}
+{"id":"v010","state":"MH","topic":"refund","severity":"amber","cite":"mta-11","text":"The deposit will be repaid after the flat is given on licence to the next licensee."}
+{"id":"v011","state":"KA","topic":"notice","severity":"red","cite":"tpa-106","text":"The owner may cancel this agreement with immediate effect and ask the tenant to vacate."}
+{"id":"v012","state":"DL","topic":"notice","severity":"green","cite":"tpa-106","text":"Either party may end this tenancy by giving thirty days' written notice to the other."}
+{"id":"v013","state":"MH","topic":"notice","severity":"amber","cite":"tpa-106","text":"The licensee shall give three months' notice to vacate, while the licensor may terminate on one month's notice."}
+{"id":"v014","state":"KA","topic":"notice","severity":"amber","cite":"tpa-106","text":"The tenant must give 2 months' written notice; the owner may terminate the tenancy by giving 7 days' notice."}
+{"id":"v015","state":"DL","topic":"escalation","severity":"amber","cite":"mta-9","text":"The rent shall stand increased by 12% at the end of every twelve months."}
+{"id":"v016","state":"KA","topic":"escalation","severity":"green","cite":"mta-9","text":"On every renewal the monthly rent shall be revised upward by five per cent."}
+{"id":"v017","state":"MH","topic":"escalation","severity":"amber","cite":"mta-9","text":"The licence fee may be increased at any time as determined by the licensor."}
+{"id":"v018","state":"DL","topic":"escalation","severity":"green","cite":"mta-9","text":"The rent shall be enhanced by 8% every year."}
+{"id":"v019","state":"MH","topic":"essential","severity":"red","cite":"mh-29","text":"If dues remain unpaid, the licensor shall be at liberty to disconnect the water supply to the premises."}
+{"id":"v020","state":"KA","topic":"essential","severity":"amber","cite":"tpa-108-quiet","text":"The owner reserves the right to cut off the electricity connection if rent is delayed beyond ten days."}
+{"id":"v021","state":"DL","topic":"essential","severity":"amber","cite":"tpa-108-quiet","text":"For non-payment of the monthly rent of Rs. 18,000, the landlord may stop the electricity supply."}
+{"id":"v022","state":"MH","topic":"entry","severity":"amber","cite":"mta-entry","text":"The licensor may inspect the flat at any time without any prior intimation to the licensee."}
+{"id":"v023","state":"KA","topic":"entry","severity":"green","cite":"mta-entry","text":"The owner may enter the premises for inspection after giving prior written notice to the tenant."}
+{"id":"v024","state":"DL","topic":"entry","severity":"amber","cite":"mta-entry","text":"The landlord shall be entitled to visit the premises whenever he desires, without notice."}
+{"id":"v025","state":"KA","topic":"maintenance","severity":"amber","cite":"tpa-108-repairs","text":"The tenant shall bear the cost of all repairs, including major and structural repairs, during the tenancy."}
+{"id":"v026","state":"DL","topic":"maintenance","severity":"none","cite":null,"text":"Day-to-day repairs shall be done by the tenant and structural repairs by the landlord."}
+{"id":"v027","state":"MH","topic":"maintenance","severity":"none","cite":null,"text":"The licensee shall maintain the flat in good and tenantable condition, reasonable wear and tear excepted."}
+{"id":"v028","state":"DL","topic":"remedies","severity":"red","cite":"ica-28","text":"The tenant waives his right to approach any court or police station in relation to this tenancy."}
+{"id":"v029","state":"MH","topic":"remedies","severity":"red","cite":"ica-28","text":"The licensee shall not file any suit or complaint against the licensor before any court or authority."}
+{"id":"v030","state":"KA","topic":"remedies","severity":"none","cite":null,"text":"The courts at Bengaluru alone shall have jurisdiction over disputes arising from this agreement."}
+{"id":"v031","state":"KA","topic":"eviction","severity":"red","cite":"tpa-111","text":"On default in payment of rent, the owner may change the locks and remove the tenant's belongings from the house."}
+{"id":"v032","state":"DL","topic":"eviction","severity":"red","cite":"tpa-111","text":"The landlord may take back physical possession of the premises forthwith without recourse to any court."}
+{"id":"v033","state":"DL","topic":"eviction","severity":"none","cite":null,"text":"Possession, if not handed over, shall be recovered by the landlord through due process of law."}
+{"id":"v034","state":"MH","topic":"holdover","severity":"green","cite":"mh-24","text":"If the licensee fails to vacate on expiry, damages at twice the licence fee shall be payable for the overstay."}
+{"id":"v035","state":"MH","topic":"holdover","severity":"amber","cite":"mh-24","text":"If the licensee fails to hand over possession, he shall pay four times the licence fee for every month of overstay."}
+{"id":"v036","state":"KA","topic":"holdover","severity":"amber","cite":"mta-holdover","text":"If the tenant fails to vacate after termination, he shall pay five times the monthly rent until possession is delivered."}
+{"id":"v037","state":"DL","topic":"holdover","severity":"green","cite":"mta-holdover","text":"If the tenant fails to vacate on expiry, the tenant shall pay double the rent for the period of overstay."}
+{"id":"v038","state":"KA","topic":"penalty","severity":"amber","cite":"ica-74","text":"A late fee of Rs. 1,000 per day shall be charged if the rent is not paid by the 5th."}
+{"id":"v039","state":"MH","topic":"penalty","severity":"amber","cite":"ica-74","text":"Delayed payment of licence fee shall carry interest at 4% per month."}
+{"id":"v040","state":"DL","topic":"penalty","severity":"none","cite":null,"text":"Delayed payment shall carry simple interest at 10% per annum after a grace period of five days."}
+{"id":"v041","state":"MH","topic":"lockin","severity":"amber","cite":"ica-74","text":"There is a lock-in of 6 months; if the licensee vacates during it, the licence fee for the unexpired lock-in period shall be paid."}
+{"id":"v042","state":"KA","topic":"lockin","severity":"amber","cite":"ica-74","text":"The tenant agrees to a lock-in period of 24 months from the date of commencement."}
+{"id":"v043","state":"DL","topic":"lockin","severity":"none","cite":null,"text":"The parties agree to a mutual lock-in of three months, during which neither party shall terminate except for breach."}
+{"id":"v044","state":"MH","topic":"subletting","severity":"green","cite":"tpa-108-transfer","text":"The licensee shall not sub-license or part with possession of the flat to anyone."}
+{"id":"v045","state":"KA","topic":"subletting","severity":"green","cite":"tpa-108-transfer","text":"The tenant is not permitted to sublet the house or any part of it."}
+{"id":"v046","state":"DL","topic":"use","severity":"amber","cite":"tpa-108-quiet","text":"Visitors are not allowed in the premises without the prior consent of the landlord."}
+{"id":"v047","state":"KA","topic":"use","severity":"none","cite":null,"text":"The house shall be used only for residential purposes by the tenant and his family."}
+{"id":"v048","state":"MH","topic":"use","severity":"none","cite":null,"text":"No illegal or immoral activity shall be carried out in the premises."}
+{"id":"v049","state":"MH","topic":"stamp","severity":"red","cite":"stamp-35","text":"This agreement is written on plain paper and shall not be stamped."}
+{"id":"v050","state":"KA","topic":"stamp","severity":"none","cite":null,"text":"The stamp duty on this agreement shall be paid by the tenant."}
+{"id":"v051","state":"DL","topic":"term","severity":"red","cite":"reg-17","text":"This lease shall be for a period of three years from the date of signing."}
+{"id":"v052","state":"KA","topic":"term","severity":"green","cite":"reg-17","text":"The period of this tenancy shall be eleven months commencing from 1st January 2027."}
+{"id":"v053","state":"MH","topic":"term","severity":"none","cite":null,"note":"Label corrected after review: in Maharashtra registration is required whatever the term, so the 11-month green note does not apply; the missing-registration flag needs the whole agreement.","text":"The licence is for a term of 11 months from the date of commencement."}
+{"id":"v054","state":"DL","topic":"rent","severity":"none","cite":null,"text":"The tenant shall pay rent of Rs. 30,000 per month in advance by the 7th of each month."}
+{"id":"v055","state":"MH","topic":"rent","severity":"none","cite":null,"text":"The monthly licence fee of Rs. 55,000 shall be paid by online transfer on or before the 5th of every month."}
+{"id":"v056","state":"KA","topic":"rent","severity":"none","cite":null,"text":"Electricity and water charges shall be paid by the tenant as per actual consumption."}
+{"id":"v057","state":"DL","topic":"deposit","severity":"red","cite":"ica-74","text":"The advance of Rs. 20,000 shall not be refunded to the tenant under any circumstance."}
+{"id":"v058","state":"KA","topic":"notice","severity":"none","cite":null,"text":"All notices under this agreement shall be in writing and sent by registered post or email."}
+{"id":"v059","state":"MH","topic":"refund","severity":"amber","cite":"tpa-108-repairs","text":"Cleaning charges of one month's licence fee shall be recovered from the deposit irrespective of the condition of the flat."}
+{"id":"v060","state":"DL","topic":"remedies","severity":"red","cite":"ica-28","text":"The decision of the landlord shall be final and the tenant shall not initiate any legal proceedings."}

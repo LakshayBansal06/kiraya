@@ -1,0 +1,39 @@
+name: Legal review of a provision
+description: For law students and lawyers. Check one provision in the knowledge base against the Act.
+title: "Review: "
+labels: [legal-review]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Each provision lives in `src/kb/statutes.ts`. The checklist is in CONTRIBUTING.md.
+        Reviewers who confirm an entry are credited in the app and the README, by name or initials as you prefer.
+  - type: input
+    id: provision
+    attributes:
+      label: Provision id
+      placeholder: mh-55
+    validations:
+      required: true
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Verdict
+      options:
+        - Accurate as written
+        - Accurate, but the wording should change (suggested below)
+        - Inaccurate (explained below)
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes, corrections and authority
+      description: Section text, amendments, leading judgments, and any rule in the engine that relies on this provision and should change.
+  - type: input
+    id: credential
+    attributes:
+      label: Your credential, for the credit line
+      placeholder: Advocate, Bar Council of Maharashtra and Goa; or Final-year LLB, NLSIU
+    validations:
+      required: true

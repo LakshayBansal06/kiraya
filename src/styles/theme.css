@@ -1,0 +1,64 @@
+/* Kiraya theme layer over the Specimen tokens: sheets, risk signals, dark mode, user scale. */
+:root {
+  --color-sheet: oklch(98.6% 0.008 85);
+  --color-sheet-2: oklch(96.8% 0.012 82);
+  --color-band: oklch(93% 0.03 255);
+  --color-guilloche: oklch(55% 0.13 262 / 0.22);
+  --color-guilloche-2: oklch(60% 0.1 200 / 0.16);
+  --color-risk-red: oklch(52% 0.19 27);
+  --color-risk-amber: oklch(52% 0.13 62);
+  --color-risk-green: oklch(50% 0.12 150);
+  --color-risk-info: var(--color-accent);
+  --color-risk-red-wash: color-mix(in oklab, var(--color-risk-red) 13%, var(--color-sheet));
+  --color-risk-amber-wash: color-mix(in oklab, var(--color-risk-amber) 18%, var(--color-sheet));
+  --color-risk-green-wash: color-mix(in oklab, var(--color-risk-green) 12%, var(--color-sheet));
+  --color-risk-info-wash: color-mix(in oklab, var(--color-accent) 10%, var(--color-sheet));
+  --color-scrim: oklch(17% 0.012 60 / 0.42);
+  --color-highlight: oklch(100% 0 0 / 0.08);
+  --mask-strong: oklch(0% 0 0 / 0.95);
+  --mask-soft: oklch(0% 0 0 / 0.5);
+  --color-band-ink: var(--color-ink);
+  --color-on-band: var(--color-paper);
+  --shadow-sheet: 0 1px 0 oklch(17% 0.012 60 / 0.04), 0 2px 6px oklch(17% 0.012 60 / 0.05), 0 18px 40px -18px oklch(17% 0.012 60 / 0.22);
+  --shadow-float: 0 1px 0 oklch(17% 0.012 60 / 0.05), 0 12px 32px -8px oklch(17% 0.012 60 / 0.24), 0 40px 80px -24px oklch(17% 0.012 60 / 0.28);
+  --radius-sheet: 2px;
+  --header-h: 68px;
+  --rail-w: 440px;
+  --measure: 68ch;
+  --ui-scale: 1;
+}
+
+:root[data-text='s'] { --ui-scale: 0.9375; }
+:root[data-text='l'] { --ui-scale: 1.0938; }
+html { font-size: calc(100% * var(--ui-scale)); }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --color-paper: oklch(16.5% 0.01 70); --color-paper-2: oklch(20% 0.012 70); --color-paper-3: oklch(24% 0.014 70);
+    --color-sheet: oklch(21% 0.012 72); --color-sheet-2: oklch(24% 0.014 72); --color-band: oklch(27% 0.04 260);
+    --color-ink: oklch(93% 0.018 82); --color-ink-2: oklch(84% 0.018 80); --color-muted: oklch(70% 0.016 75);
+    --color-rule: oklch(31% 0.014 70); --color-rule-2: oklch(43% 0.016 70);
+    --color-accent: oklch(76% 0.11 262); --color-accent-ink: oklch(16.5% 0.01 70); --color-focus: oklch(78% 0.12 262);
+    --color-guide: oklch(76% 0.11 262 / 0.5); --color-guilloche: oklch(76% 0.11 262 / 0.2); --color-guilloche-2: oklch(76% 0.08 200 / 0.14);
+    --color-risk-red: oklch(71% 0.16 27); --color-risk-amber: oklch(80% 0.13 78); --color-risk-green: oklch(75% 0.12 150);
+    --color-scrim: oklch(5% 0 0 / 0.62);
+    --color-band-ink: oklch(22% 0.014 72); --color-on-band: oklch(93% 0.018 82);
+    --shadow-sheet: 0 1px 0 oklch(100% 0 0 / 0.04) inset, 0 18px 40px -18px oklch(0% 0 0 / 0.7);
+    --shadow-float: 0 1px 0 oklch(100% 0 0 / 0.05) inset, 0 30px 70px -20px oklch(0% 0 0 / 0.75);
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-paper: oklch(16.5% 0.01 70); --color-paper-2: oklch(20% 0.012 70); --color-paper-3: oklch(24% 0.014 70);
+  --color-sheet: oklch(21% 0.012 72); --color-sheet-2: oklch(24% 0.014 72); --color-band: oklch(27% 0.04 260);
+  --color-ink: oklch(93% 0.018 82); --color-ink-2: oklch(84% 0.018 80); --color-muted: oklch(70% 0.016 75);
+  --color-rule: oklch(31% 0.014 70); --color-rule-2: oklch(43% 0.016 70);
+  --color-accent: oklch(76% 0.11 262); --color-accent-ink: oklch(16.5% 0.01 70); --color-focus: oklch(78% 0.12 262);
+  --color-guide: oklch(76% 0.11 262 / 0.5); --color-guilloche: oklch(76% 0.11 262 / 0.2); --color-guilloche-2: oklch(76% 0.08 200 / 0.14);
+  --color-risk-red: oklch(71% 0.16 27); --color-risk-amber: oklch(80% 0.13 78); --color-risk-green: oklch(75% 0.12 150);
+  --color-scrim: oklch(5% 0 0 / 0.62);
+  --color-band-ink: oklch(22% 0.014 72); --color-on-band: oklch(93% 0.018 82);
+  --shadow-sheet: 0 1px 0 oklch(100% 0 0 / 0.04) inset, 0 18px 40px -18px oklch(0% 0 0 / 0.7);
+  --shadow-float: 0 1px 0 oklch(100% 0 0 / 0.05) inset, 0 30px 70px -20px oklch(0% 0 0 / 0.75);
+}

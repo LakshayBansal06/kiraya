@@ -1,0 +1,1055 @@
+{
+  "generatedAt": "2026-12-01",
+  "kb": {
+    "chunks": 40,
+    "primary": 30
+  },
+  "clauses": {
+    "dev": {
+      "n": 90,
+      "topicAccuracy": 98.9,
+      "severityAccuracy": 98.9,
+      "macroF1": 98.4,
+      "citationHitRate": 100,
+      "redRecall": 100,
+      "redPrecision": 100,
+      "attentionRecall": 100,
+      "attentionPrecision": 100,
+      "perClass": {
+        "red": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "support": 21
+        },
+        "amber": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "support": 36
+        },
+        "green": {
+          "precision": 95,
+          "recall": 100,
+          "f1": 97.4,
+          "support": 19
+        },
+        "none": {
+          "precision": 100,
+          "recall": 92.9,
+          "f1": 96.3,
+          "support": 14
+        }
+      },
+      "confusion": {
+        "red": {
+          "red": 21,
+          "amber": 0,
+          "green": 0,
+          "none": 0
+        },
+        "amber": {
+          "red": 0,
+          "amber": 36,
+          "green": 0,
+          "none": 0
+        },
+        "green": {
+          "red": 0,
+          "amber": 0,
+          "green": 19,
+          "none": 0
+        },
+        "none": {
+          "red": 0,
+          "amber": 0,
+          "green": 1,
+          "none": 13
+        }
+      },
+      "errors": [
+        {
+          "id": "d039",
+          "text": "The stamp duty and registration charges for this agreement shall be shared equally by the parties.",
+          "gold": "none/stamp",
+          "got": "green/registration"
+        }
+      ]
+    },
+    "test": {
+      "n": 60,
+      "topicAccuracy": 93.3,
+      "severityAccuracy": 98.3,
+      "macroF1": 97.9,
+      "citationHitRate": 97.8,
+      "redRecall": 100,
+      "redPrecision": 100,
+      "attentionRecall": 100,
+      "attentionPrecision": 100,
+      "perClass": {
+        "red": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "support": 12
+        },
+        "amber": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "support": 23
+        },
+        "green": {
+          "precision": 100,
+          "recall": 90.9,
+          "f1": 95.2,
+          "support": 11
+        },
+        "none": {
+          "precision": 93.3,
+          "recall": 100,
+          "f1": 96.6,
+          "support": 14
+        }
+      },
+      "confusion": {
+        "red": {
+          "red": 12,
+          "amber": 0,
+          "green": 0,
+          "none": 0
+        },
+        "amber": {
+          "red": 0,
+          "amber": 23,
+          "green": 0,
+          "none": 0
+        },
+        "green": {
+          "red": 0,
+          "amber": 0,
+          "green": 10,
+          "none": 1
+        },
+        "none": {
+          "red": 0,
+          "amber": 0,
+          "green": 0,
+          "none": 14
+        }
+      },
+      "errors": [
+        {
+          "id": "v003",
+          "text": "The Tenant shall keep with the Landlord a refundable security of one month's rent.",
+          "gold": "green/deposit",
+          "got": "none/refund"
+        },
+        {
+          "id": "v033",
+          "text": "Possession, if not handed over, shall be recovered by the landlord through due process of law.",
+          "gold": "none/eviction",
+          "got": "none/-"
+        },
+        {
+          "id": "v057",
+          "text": "The advance of Rs. 20,000 shall not be refunded to the tenant under any circumstance.",
+          "gold": "red/deposit",
+          "got": "red/refund"
+        },
+        {
+          "id": "v058",
+          "text": "All notices under this agreement shall be in writing and sent by registered post or email.",
+          "gold": "none/notice",
+          "got": "none/registration"
+        }
+      ]
+    },
+    "real": null
+  },
+  "classifier": {
+    "policy": {
+      "minConfidence": 0.5,
+      "minSimilarity": 0.8
+    },
+    "dev": {
+      "knn": {
+        "n": 90,
+        "topicAccuracy": 66.7,
+        "severityAccuracy": 40,
+        "macroF1": 33.7,
+        "citationHitRate": 76.3,
+        "redRecall": 47.6,
+        "redPrecision": 52.6,
+        "attentionRecall": 71.9,
+        "attentionPrecision": 63.1,
+        "perClass": {
+          "red": {
+            "precision": 52.6,
+            "recall": 47.6,
+            "f1": 50,
+            "support": 21
+          },
+          "amber": {
+            "precision": 43.5,
+            "recall": 55.6,
+            "f1": 48.8,
+            "support": 36
+          },
+          "green": {
+            "precision": 23.8,
+            "recall": 26.3,
+            "f1": 25,
+            "support": 19
+          },
+          "none": {
+            "precision": 25,
+            "recall": 7.1,
+            "f1": 11.1,
+            "support": 14
+          }
+        },
+        "confusion": {
+          "red": {
+            "red": 10,
+            "amber": 7,
+            "green": 4,
+            "none": 0
+          },
+          "amber": {
+            "red": 4,
+            "amber": 20,
+            "green": 9,
+            "none": 3
+          },
+          "green": {
+            "red": 3,
+            "amber": 11,
+            "green": 5,
+            "none": 0
+          },
+          "none": {
+            "red": 2,
+            "amber": 8,
+            "green": 3,
+            "none": 1
+          }
+        },
+        "errors": [
+          {
+            "id": "d001",
+            "text": "The security deposit of Rs. 1,00,000/- is non-refundable and shall be retained by the Licensor.",
+            "gold": "red/deposit",
+            "got": "amber/deposit"
+          },
+          {
+            "id": "d002",
+            "text": "The Tenant has paid a refundable security deposit of Rs. 3,00,000/- being ten months' rent of Rs. 30,000/- per month.",
+            "gold": "amber/deposit",
+            "got": "green/deposit"
+          },
+          {
+            "id": "d003",
+            "text": "The Tenant shall pay a security deposit equal to two months' rent, refundable at the time of handing over vacant possession.",
+            "gold": "green/deposit",
+            "got": "amber/refund"
+          },
+          {
+            "id": "d004",
+            "text": "If the Licensee vacates before the expiry of the lock-in period, the entire security deposit shall stand forfeited.",
+            "gold": "red/penalty",
+            "got": "amber/lockin"
+          },
+          {
+            "id": "d007",
+            "text": "The security deposit shall be refunded within 90 days of the Tenant vacating the premises.",
+            "gold": "amber/refund",
+            "got": "green/refund"
+          },
+          {
+            "id": "d008",
+            "text": "The deposit shall be refunded within 7 days of the Licensee handing over the keys, less unpaid electricity bills.",
+            "gold": "green/refund",
+            "got": "amber/refund"
+          },
+          {
+            "id": "d012",
+            "text": "The Tenant shall give three months' notice before vacating, whereas the Owner may terminate the tenancy by giving one month's notice.",
+            "gold": "amber/notice",
+            "got": "green/notice"
+          },
+          {
+            "id": "d013",
+            "text": "The rent shall be increased by 15% every year.",
+            "gold": "amber/escalation",
+            "got": "green/escalation"
+          },
+          {
+            "id": "d014",
+            "text": "The licence fee shall be increased by 5% on renewal of this agreement.",
+            "gold": "green/escalation",
+            "got": "amber/escalation"
+          },
+          {
+            "id": "d015",
+            "text": "The rent may be revised from time to time at the sole discretion of the Owner.",
+            "gold": "amber/escalation",
+            "got": "green/eviction"
+          },
+          {
+            "id": "d016",
+            "text": "If the licence fee is not paid on time, the Licensor shall be entitled to cut off the water and electricity supply to the flat.",
+            "gold": "red/essential",
+            "got": "amber/essential"
+          },
+          {
+            "id": "d017",
+            "text": "The Owner may disconnect the power supply if the Tenant defaults in paying rent.",
+            "gold": "amber/essential",
+            "got": "red/eviction"
+          },
+          {
+            "id": "d019",
+            "text": "The Licensor shall have the right to enter the premises at any time for inspection.",
+            "gold": "amber/entry",
+            "got": "green/entry"
+          },
+          {
+            "id": "d020",
+            "text": "The Owner may visit the property for inspection after giving 24 hours' prior notice to the Tenant.",
+            "gold": "green/entry",
+            "got": "red/entry"
+          },
+          {
+            "id": "d021",
+            "text": "The Tenant shall carry out all repairs including structural repairs at his own cost.",
+            "gold": "amber/maintenance",
+            "got": "none/maintenance"
+          },
+          {
+            "id": "d022",
+            "text": "Minor repairs such as replacement of bulbs and taps shall be done by the Tenant, while major and structural repairs shall be borne by the Owner.",
+            "gold": "none/maintenance",
+            "got": "amber/maintenance"
+          },
+          {
+            "id": "d024",
+            "text": "All disputes shall be subject to the exclusive jurisdiction of the courts at Mumbai.",
+            "gold": "none/remedies",
+            "got": "red/remedies"
+          },
+          {
+            "id": "d025",
+            "text": "In case of default, the Landlord shall be entitled to change the locks and remove the belongings of the Tenant.",
+            "gold": "red/eviction",
+            "got": "red/notice"
+          },
+          {
+            "id": "d026",
+            "text": "If the Licensee fails to vacate on expiry, he shall pay damages at double the licence fee for the period of overstay.",
+            "gold": "green/holdover",
+            "got": "amber/holdover"
+          },
+          {
+            "id": "d027",
+            "text": "If the Licensee fails to vacate on expiry, he shall pay five times the licence fee for each month of overstay.",
+            "gold": "amber/holdover",
+            "got": "green/holdover"
+          },
+          {
+            "id": "d028",
+            "text": "Should the Tenant fail to hand over possession after termination, the Tenant shall pay twice the monthly rent until possession is delivered.",
+            "gold": "green/holdover",
+            "got": "green/notice"
+          },
+          {
+            "id": "d031",
+            "text": "Delayed payment shall attract interest at 12% per annum on the outstanding amount after a grace period of 7 days.",
+            "gold": "none/penalty",
+            "got": "amber/penalty"
+          },
+          {
+            "id": "d033",
+            "text": "There shall be a lock-in period of 18 months from the commencement date.",
+            "gold": "amber/lockin",
+            "got": "green/term"
+          },
+          {
+            "id": "d034",
+            "text": "Both parties agree to a mutual lock-in of 6 months, during which neither party shall terminate the agreement except for breach.",
+            "gold": "none/lockin",
+            "got": "amber/lockin"
+          },
+          {
+            "id": "d035",
+            "text": "The Licensee shall not sub-let or part with possession of the premises.",
+            "gold": "green/subletting",
+            "got": "amber/use"
+          },
+          {
+            "id": "d036",
+            "text": "No guests or visitors are permitted in the flat without the written consent of the Owner.",
+            "gold": "amber/use",
+            "got": "none/use"
+          },
+          {
+            "id": "d037",
+            "text": "The premises shall be used for residential purposes only and not for any commercial activity.",
+            "gold": "none/use",
+            "got": "green/use"
+          },
+          {
+            "id": "d039",
+            "text": "The stamp duty and registration charges for this agreement shall be shared equally by the parties.",
+            "gold": "none/stamp",
+            "got": "red/stamp"
+          },
+          {
+            "id": "d040",
+            "text": "The Tenant shall pay a monthly rent of Rs. 22,000/- on or before the 5th day of each English calendar month.",
+            "gold": "none/rent",
+            "got": "amber/deposit"
+          },
+          {
+            "id": "d041",
+            "text": "This lease is granted for a term of 36 months commencing from 1st January 2027.",
+            "gold": "red/term",
+            "got": "green/term"
+          },
+          {
+            "id": "d042",
+            "text": "This agreement shall be for a period of 11 months from the date of commencement.",
+            "gold": "green/term",
+            "got": "amber/lockin"
+          },
+          {
+            "id": "d044",
+            "text": "The Landlord may forcibly take possession of the premises without recourse to any court if the Tenant breaches any term.",
+            "gold": "red/eviction",
+            "got": "red/remedies"
+          },
+          {
+            "id": "d045",
+            "text": "The Licensor reserves the right to revoke this licence forthwith without assigning any reason.",
+            "gold": "red/notice",
+            "got": "amber/entry"
+          },
+          {
+            "id": "d046",
+            "text": "The Tenant will not be allowed to assign or sublease the premises to a paying guest.",
+            "gold": "green/subletting",
+            "got": "red/use"
+          },
+          {
+            "id": "d049",
+            "text": "The Licensor shall keep a duplicate key and may access the flat whenever he wishes without prior intimation.",
+            "gold": "amber/entry",
+            "got": "red/eviction"
+          },
+          {
+            "id": "d050",
+            "text": "The Tenant shall keep the premises clean and in good condition, subject to normal wear and tear.",
+            "gold": "none/maintenance",
+            "got": "amber/maintenance"
+          },
+          {
+            "id": "t001",
+            "text": "Out of the deposit, a sum of Rs. 50,000 is non refundable and will be kept by the Owner as a booking charge.",
+            "gold": "red/deposit",
+            "got": "amber/deposit"
+          },
+          {
+            "id": "t003",
+            "text": "The lessee has handed over Rs 40,000 as security, being two months of the monthly rent of Rs 20,000, to be returned on handover.",
+            "gold": "green/deposit",
+            "got": "amber/deposit"
+          },
+          {
+            "id": "t004",
+            "text": "Should the tenant breach any covenant herein, the whole of the security deposit shall be forfeited to the owner.",
+            "gold": "red/penalty",
+            "got": "green/refund"
+          },
+          {
+            "id": "t005",
+            "text": "Cleaning charges of Rs. 15,000 shall be recovered from the deposit at the end of the licence period.",
+            "gold": "amber/refund",
+            "got": "amber/deposit"
+          },
+          {
+            "id": "t006",
+            "text": "The landlord shall repay the security amount within sixty days after the tenant leaves.",
+            "gold": "amber/refund",
+            "got": "amber/deposit"
+          },
+          {
+            "id": "t007",
+            "text": "The Owner shall return the deposit within fifteen days of the Tenant handing over vacant possession.",
+            "gold": "green/refund",
+            "got": "amber/refund"
+          },
+          {
+            "id": "t009",
+            "text": "Both parties shall give two months' written notice to terminate this tenancy.",
+            "gold": "green/notice",
+            "got": "red/notice"
+          },
+          {
+            "id": "t010",
+            "text": "The licensee must serve sixty days' notice prior to leaving, and the licensor may end the licence on fifteen days' notice.",
+            "gold": "amber/notice",
+            "got": "amber/lockin"
+          },
+          {
+            "id": "t012",
+            "text": "An increment of 7% in the monthly rent shall apply each year.",
+            "gold": "green/escalation",
+            "got": "amber/escalation"
+          },
+          {
+            "id": "t013",
+            "text": "The licence fee will be enhanced as decided by the Licensor at the time of renewal.",
+            "gold": "amber/escalation",
+            "got": "green/holdover"
+          },
+          {
+            "id": "t014",
+            "text": "In the event of default, the licensor may suspend the lift and electricity services to the flat.",
+            "gold": "red/essential",
+            "got": "amber/essential"
+          },
+          {
+            "id": "t015",
+            "text": "The owner can withhold water supply until all arrears are cleared.",
+            "gold": "amber/essential",
+            "got": "red/essential"
+          },
+          {
+            "id": "t016",
+            "text": "The landlord and his family members may visit the house at any time without notice.",
+            "gold": "amber/entry",
+            "got": "red/notice"
+          },
+          {
+            "id": "t017",
+            "text": "The licensor may enter the premises for repairs with reasonable prior notice to the licensee.",
+            "gold": "green/entry",
+            "got": "amber/maintenance"
+          },
+          {
+            "id": "t018",
+            "text": "Any and all repairs to the building, whether major or minor, shall be carried out by the tenant at the tenant's expense.",
+            "gold": "amber/maintenance",
+            "got": "none/maintenance"
+          },
+          {
+            "id": "t019",
+            "text": "The licensor shall be responsible for structural repairs and the licensee for day-to-day maintenance.",
+            "gold": "none/maintenance",
+            "got": "amber/entry"
+          },
+          {
+            "id": "t022",
+            "text": "If rent is unpaid for one month, the owner may lock the house and keep the tenant's goods until dues are cleared.",
+            "gold": "red/eviction",
+            "got": "amber/lockin"
+          },
+          {
+            "id": "t023",
+            "text": "On expiry, the licensor may recover possession through the Competent Authority in accordance with law.",
+            "gold": "none/eviction",
+            "got": "amber/entry"
+          },
+          {
+            "id": "t029",
+            "text": "During the lock-in of six months the tenant cannot vacate; if he does, he shall pay rent for the balance lock-in period.",
+            "gold": "amber/lockin",
+            "got": "amber/notice"
+          },
+          {
+            "id": "t031",
+            "text": "Relatives of the licensee shall not stay overnight without the prior permission of the licensor.",
+            "gold": "amber/use",
+            "got": "amber/notice"
+          },
+          {
+            "id": "t032",
+            "text": "Pets are not allowed in the premises.",
+            "gold": "none/use",
+            "got": "green/use"
+          },
+          {
+            "id": "t033",
+            "text": "The parties have agreed that the agreement shall remain unstamped.",
+            "gold": "red/stamp",
+            "got": "green/notice"
+          },
+          {
+            "id": "t034",
+            "text": "Monthly rent of Rs. 18,500 shall be paid by bank transfer before the 10th of every month.",
+            "gold": "none/rent",
+            "got": "amber/penalty"
+          },
+          {
+            "id": "t035",
+            "text": "The period of this tenancy shall be two years from the date of execution.",
+            "gold": "red/term",
+            "got": "green/notice"
+          },
+          {
+            "id": "t037",
+            "text": "A refundable deposit equivalent to one month's licence fee has been paid.",
+            "gold": "green/deposit",
+            "got": "amber/deposit"
+          },
+          {
+            "id": "t038",
+            "text": "Notices under this agreement shall be sent to the addresses mentioned above.",
+            "gold": "none/notice",
+            "got": "green/notice"
+          },
+          {
+            "id": "t039",
+            "text": "The licensor may deduct from the deposit such amounts as he deems fit towards repairs.",
+            "gold": "amber/refund",
+            "got": "amber/maintenance"
+          }
+        ]
+      },
+      "ensemble": {
+        "n": 90,
+        "topicAccuracy": 98.9,
+        "severityAccuracy": 97.8,
+        "macroF1": 97.1,
+        "citationHitRate": 100,
+        "redRecall": 100,
+        "redPrecision": 100,
+        "attentionRecall": 100,
+        "attentionPrecision": 98.3,
+        "perClass": {
+          "red": {
+            "precision": 100,
+            "recall": 100,
+            "f1": 100,
+            "support": 21
+          },
+          "amber": {
+            "precision": 97.3,
+            "recall": 100,
+            "f1": 98.6,
+            "support": 36
+          },
+          "green": {
+            "precision": 95,
+            "recall": 100,
+            "f1": 97.4,
+            "support": 19
+          },
+          "none": {
+            "precision": 100,
+            "recall": 85.7,
+            "f1": 92.3,
+            "support": 14
+          }
+        },
+        "confusion": {
+          "red": {
+            "red": 21,
+            "amber": 0,
+            "green": 0,
+            "none": 0
+          },
+          "amber": {
+            "red": 0,
+            "amber": 36,
+            "green": 0,
+            "none": 0
+          },
+          "green": {
+            "red": 0,
+            "amber": 0,
+            "green": 19,
+            "none": 0
+          },
+          "none": {
+            "red": 0,
+            "amber": 1,
+            "green": 1,
+            "none": 12
+          }
+        },
+        "errors": [
+          {
+            "id": "d031",
+            "text": "Delayed payment shall attract interest at 12% per annum on the outstanding amount after a grace period of 7 days.",
+            "gold": "none/penalty",
+            "got": "amber/penalty"
+          },
+          {
+            "id": "d039",
+            "text": "The stamp duty and registration charges for this agreement shall be shared equally by the parties.",
+            "gold": "none/stamp",
+            "got": "green/registration"
+          }
+        ]
+      }
+    },
+    "test": {
+      "knn": {
+        "n": 60,
+        "topicAccuracy": 81.7,
+        "severityAccuracy": 60,
+        "macroF1": 57,
+        "citationHitRate": 95.7,
+        "redRecall": 83.3,
+        "redPrecision": 66.7,
+        "attentionRecall": 85.7,
+        "attentionPrecision": 66.7,
+        "perClass": {
+          "red": {
+            "precision": 66.7,
+            "recall": 83.3,
+            "f1": 74.1,
+            "support": 12
+          },
+          "amber": {
+            "precision": 56.7,
+            "recall": 73.9,
+            "f1": 64.2,
+            "support": 23
+          },
+          "green": {
+            "precision": 50,
+            "recall": 45.5,
+            "f1": 47.6,
+            "support": 11
+          },
+          "none": {
+            "precision": 80,
+            "recall": 28.6,
+            "f1": 42.1,
+            "support": 14
+          }
+        },
+        "confusion": {
+          "red": {
+            "red": 10,
+            "amber": 2,
+            "green": 0,
+            "none": 0
+          },
+          "amber": {
+            "red": 1,
+            "amber": 17,
+            "green": 4,
+            "none": 1
+          },
+          "green": {
+            "red": 1,
+            "amber": 5,
+            "green": 5,
+            "none": 0
+          },
+          "none": {
+            "red": 3,
+            "amber": 6,
+            "green": 1,
+            "none": 4
+          }
+        },
+        "errors": [
+          {
+            "id": "v005",
+            "text": "In case the tenant leaves before eleven months, the full deposit shall stand forfeited to the owner.",
+            "gold": "red/penalty",
+            "got": "amber/refund"
+          },
+          {
+            "id": "v006",
+            "text": "A sum of Rs. 10,000 towards repainting shall be deducted from the security deposit at the end of the tenancy.",
+            "gold": "amber/refund",
+            "got": "amber/deposit"
+          },
+          {
+            "id": "v008",
+            "text": "The deposit shall be refunded within 45 days after the tenant hands over the keys.",
+            "gold": "amber/refund",
+            "got": "green/refund"
+          },
+          {
+            "id": "v009",
+            "text": "The landlord shall refund the security within 10 days of the tenant vacating, less any unpaid bills.",
+            "gold": "green/refund",
+            "got": "amber/refund"
+          },
+          {
+            "id": "v010",
+            "text": "The deposit will be repaid after the flat is given on licence to the next licensee.",
+            "gold": "amber/refund",
+            "got": "green/deposit"
+          },
+          {
+            "id": "v014",
+            "text": "The tenant must give 2 months' written notice; the owner may terminate the tenancy by giving 7 days' notice.",
+            "gold": "amber/notice",
+            "got": "green/notice"
+          },
+          {
+            "id": "v016",
+            "text": "On every renewal the monthly rent shall be revised upward by five per cent.",
+            "gold": "green/escalation",
+            "got": "amber/escalation"
+          },
+          {
+            "id": "v018",
+            "text": "The rent shall be enhanced by 8% every year.",
+            "gold": "green/escalation",
+            "got": "amber/escalation"
+          },
+          {
+            "id": "v019",
+            "text": "If dues remain unpaid, the licensor shall be at liberty to disconnect the water supply to the premises.",
+            "gold": "red/essential",
+            "got": "amber/essential"
+          },
+          {
+            "id": "v024",
+            "text": "The landlord shall be entitled to visit the premises whenever he desires, without notice.",
+            "gold": "amber/entry",
+            "got": "red/entry"
+          },
+          {
+            "id": "v026",
+            "text": "Day-to-day repairs shall be done by the tenant and structural repairs by the landlord.",
+            "gold": "none/maintenance",
+            "got": "amber/maintenance"
+          },
+          {
+            "id": "v029",
+            "text": "The licensee shall not file any suit or complaint against the licensor before any court or authority.",
+            "gold": "red/remedies",
+            "got": "red/notice"
+          },
+          {
+            "id": "v033",
+            "text": "Possession, if not handed over, shall be recovered by the landlord through due process of law.",
+            "gold": "none/eviction",
+            "got": "red/eviction"
+          },
+          {
+            "id": "v034",
+            "text": "If the licensee fails to vacate on expiry, damages at twice the licence fee shall be payable for the overstay.",
+            "gold": "green/holdover",
+            "got": "amber/holdover"
+          },
+          {
+            "id": "v036",
+            "text": "If the tenant fails to vacate after termination, he shall pay five times the monthly rent until possession is delivered.",
+            "gold": "amber/holdover",
+            "got": "green/holdover"
+          },
+          {
+            "id": "v040",
+            "text": "Delayed payment shall carry simple interest at 10% per annum after a grace period of five days.",
+            "gold": "none/penalty",
+            "got": "amber/penalty"
+          },
+          {
+            "id": "v044",
+            "text": "The licensee shall not sub-license or part with possession of the flat to anyone.",
+            "gold": "green/subletting",
+            "got": "amber/subletting"
+          },
+          {
+            "id": "v045",
+            "text": "The tenant is not permitted to sublet the house or any part of it.",
+            "gold": "green/subletting",
+            "got": "red/remedies"
+          },
+          {
+            "id": "v046",
+            "text": "Visitors are not allowed in the premises without the prior consent of the landlord.",
+            "gold": "amber/use",
+            "got": "none/use"
+          },
+          {
+            "id": "v047",
+            "text": "The house shall be used only for residential purposes by the tenant and his family.",
+            "gold": "none/use",
+            "got": "red/remedies"
+          },
+          {
+            "id": "v048",
+            "text": "No illegal or immoral activity shall be carried out in the premises.",
+            "gold": "none/use",
+            "got": "green/use"
+          },
+          {
+            "id": "v050",
+            "text": "The stamp duty on this agreement shall be paid by the tenant.",
+            "gold": "none/stamp",
+            "got": "red/stamp"
+          },
+          {
+            "id": "v053",
+            "text": "The licence is for a term of 11 months from the date of commencement.",
+            "gold": "none/term",
+            "got": "amber/lockin"
+          },
+          {
+            "id": "v054",
+            "text": "The tenant shall pay rent of Rs. 30,000 per month in advance by the 7th of each month.",
+            "gold": "none/rent",
+            "got": "amber/rent"
+          },
+          {
+            "id": "v055",
+            "text": "The monthly licence fee of Rs. 55,000 shall be paid by online transfer on or before the 5th of every month.",
+            "gold": "none/rent",
+            "got": "amber/escalation"
+          },
+          {
+            "id": "v056",
+            "text": "Electricity and water charges shall be paid by the tenant as per actual consumption.",
+            "gold": "none/rent",
+            "got": "amber/essential"
+          },
+          {
+            "id": "v057",
+            "text": "The advance of Rs. 20,000 shall not be refunded to the tenant under any circumstance.",
+            "gold": "red/deposit",
+            "got": "red/refund"
+          },
+          {
+            "id": "v059",
+            "text": "Cleaning charges of one month's licence fee shall be recovered from the deposit irrespective of the condition of the flat.",
+            "gold": "amber/refund",
+            "got": "amber/deposit"
+          }
+        ]
+      },
+      "ensemble": {
+        "n": 60,
+        "topicAccuracy": 95,
+        "severityAccuracy": 96.7,
+        "macroF1": 96.5,
+        "citationHitRate": 97.8,
+        "redRecall": 100,
+        "redPrecision": 100,
+        "attentionRecall": 100,
+        "attentionPrecision": 97.2,
+        "perClass": {
+          "red": {
+            "precision": 100,
+            "recall": 100,
+            "f1": 100,
+            "support": 12
+          },
+          "amber": {
+            "precision": 95.8,
+            "recall": 100,
+            "f1": 97.9,
+            "support": 23
+          },
+          "green": {
+            "precision": 100,
+            "recall": 90.9,
+            "f1": 95.2,
+            "support": 11
+          },
+          "none": {
+            "precision": 92.9,
+            "recall": 92.9,
+            "f1": 92.9,
+            "support": 14
+          }
+        },
+        "confusion": {
+          "red": {
+            "red": 12,
+            "amber": 0,
+            "green": 0,
+            "none": 0
+          },
+          "amber": {
+            "red": 0,
+            "amber": 23,
+            "green": 0,
+            "none": 0
+          },
+          "green": {
+            "red": 0,
+            "amber": 0,
+            "green": 10,
+            "none": 1
+          },
+          "none": {
+            "red": 0,
+            "amber": 1,
+            "green": 0,
+            "none": 13
+          }
+        },
+        "errors": [
+          {
+            "id": "v003",
+            "text": "The Tenant shall keep with the Landlord a refundable security of one month's rent.",
+            "gold": "green/deposit",
+            "got": "none/refund"
+          },
+          {
+            "id": "v040",
+            "text": "Delayed payment shall carry simple interest at 10% per annum after a grace period of five days.",
+            "gold": "none/penalty",
+            "got": "amber/penalty"
+          },
+          {
+            "id": "v057",
+            "text": "The advance of Rs. 20,000 shall not be refunded to the tenant under any circumstance.",
+            "gold": "red/deposit",
+            "got": "red/refund"
+          },
+          {
+            "id": "v058",
+            "text": "All notices under this agreement shall be in writing and sent by registered post or email.",
+            "gold": "none/notice",
+            "got": "none/registration"
+          }
+        ]
+      }
+    }
+  },
+  "retrieval": {
+    "n": 36,
+    "modes": {
+      "bm25": {
+        "recallAt3": 83.8,
+        "mrr": 0.825,
+        "hitAt1": 72.2,
+        "misses": [
+          "q13",
+          "q30",
+          "q35"
+        ]
+      },
+      "dense": {
+        "recallAt3": 83.3,
+        "mrr": 0.823,
+        "hitAt1": 72.2,
+        "misses": [
+          "q06",
+          "q09",
+          "q12"
+        ]
+      },
+      "hybrid": {
+        "recallAt3": 93.1,
+        "mrr": 0.922,
+        "hitAt1": 86.1,
+        "misses": [
+          "q18"
+        ]
+      }
+    }
+  }
+}
