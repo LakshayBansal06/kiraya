@@ -1,6 +1,7 @@
 import { memo, type ReactNode } from 'react'
 import type { Clause, Finding, Severity } from '../engine/types'
 import { TOPIC_LABEL } from '../engine/types'
+import { useT } from '../i18n'
 
 interface Span {
   start: number
@@ -28,7 +29,7 @@ function spansFor(clause: Clause, findings: Finding[]): Span[] {
 /** The margin already shows "7."; don't print it twice at the start of the text. */
 const LEADING_NUMBER = /^\s*(?:clause\s+)?\d{1,2}(?:\.\d{1,2})?[.):-]\s*/i
 
-function renderText(clause: Clause, spans: Span[], activeId: string | null, onPick: (id: string) => void): ReactNode[] {
+function renderText(clause: Clause, spans: Span[], activeId: string | null, onPick: (id: string) => void, titleOf: (f: Finding) => string): ReactNode[] {
   const out: ReactNode[] = []
   const lead = /^\d/.test(clause.label) ? (clause.text.match(LEADING_NUMBER)?.[0].length ?? 0) : 0
   let at = spans.some((s) => s.start < lead) ? 0 : lead
@@ -40,7 +41,7 @@ function renderText(clause: Clause, spans: Span[], activeId: string | null, onPi
         className={`hl hl--${s.finding.severity} ${activeId === s.finding.id ? 'is-active' : ''}`}
         role="button"
         tabIndex={0}
-        aria-label={`${clause.text.slice(s.start, s.end)}: ${s.finding.title}`}
+        aria-label={`${clause.text.slice(s.start, s.end)}: ${titleOf(s.finding)}`}
         onClick={() => onPick(s.finding.id)}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -64,13 +65,17 @@ export const DocumentView = memo(function DocumentView({
   visible,
   activeId,
   onPick,
+  titleOf = (f) => f.title,
 }: {
   clauses: Clause[]
   findings: Finding[]
   visible: Set<Severity>
   activeId: string | null
   onPick: (findingId: string) => void
+  /** The finding's title in the reader's language. */
+  titleOf?: (f: Finding) => string
 }) {
+  const { t } = useT()
   return (
     <div className="doc">
       {clauses.map((c) => {
@@ -78,18 +83,18 @@ export const DocumentView = memo(function DocumentView({
         const worst = own.reduce<Severity | null>((w, f) => (w === null || RANK[f.severity] < RANK[w] ? f.severity : w), null)
         const spans = spansFor(c, own)
         return (
-          <section key={c.id} id={`clause-${c.id}`} className={`clause ${worst ? `clause--${worst}` : ''}`} aria-label={`Clause ${c.label}`}>
+          <section key={c.id} id={`clause-${c.id}`} className={`clause ${worst ? `clause--${worst}` : ''}`} aria-label={t('Clause {n}', { n: c.label.replace(/\.$/, '') })}>
             <div className="clause__margin">
               <span className={`clause__label ${c.label.length > 4 ? 'clause__label--word' : ''}`}>{c.label}</span>
-              {c.topics[0] && <span className="clause__topic">{TOPIC_LABEL[c.topics[0]]}</span>}
+              {c.topics[0] && <span className="clause__topic">{t(TOPIC_LABEL[c.topics[0]])}</span>}
             </div>
             <p className="clause__text">
-              {renderText(c, spans, activeId, onPick)}
+              {renderText(c, spans, activeId, onPick, titleOf)}
               {own
                 .filter((f) => !spans.some((s) => s.finding.id === f.id))
                 .map((f) => (
-                  <button key={f.id} type="button" className={`pin pin--${f.severity} ${activeId === f.id ? 'is-active' : ''}`} onClick={() => onPick(f.id)} aria-label={`${f.title}. Show finding.`}>
-                    {f.title}
+                  <button key={f.id} type="button" className={`pin pin--${f.severity} ${activeId === f.id ? 'is-active' : ''}`} onClick={() => onPick(f.id)} aria-label={titleOf(f)}>
+                    {titleOf(f)}
                   </button>
                 ))}
             </p>

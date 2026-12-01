@@ -13,7 +13,15 @@ function lightDevice(): boolean {
   }
 }
 
-const DEFAULTS: Settings = { theme: 'system', text: 'm', motion: 'system', semantic: !lightDevice(), defaultState: 'auto', showFair: true }
+function prefersHindi(): boolean {
+  try {
+    return navigator.languages.some((l) => l.toLowerCase().startsWith('hi'))
+  } catch {
+    return false
+  }
+}
+
+const DEFAULTS: Settings = { theme: 'system', text: 'm', motion: 'system', semantic: !lightDevice(), defaultState: 'auto', showFair: true, lang: prefersHindi() ? 'hi' : 'en' }
 const KEY = 'kiraya.settings.v1'
 
 
@@ -25,6 +33,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     if (settings.theme === 'system') root.removeAttribute('data-theme')
     else root.setAttribute('data-theme', settings.theme)
     root.setAttribute('data-text', settings.text)
+    root.setAttribute('lang', settings.lang === 'hi' ? 'hi-IN' : 'en-IN')
     if (settings.motion === 'reduce') root.setAttribute('data-motion', 'reduce')
     else root.removeAttribute('data-motion')
     save(KEY, settings)

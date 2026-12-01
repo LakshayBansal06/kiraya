@@ -1,4 +1,4 @@
-import { AnimatePresence, MotionConfig, motion } from 'motion/react'
+import { MotionConfig, motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { AnalyzeDialog, DropOverlay } from './components/AnalyzeDialog'
@@ -13,6 +13,7 @@ import { AnalyzerProvider } from './lib/analyzer'
 import { REPO } from './lib/constants'
 import { disableDense, enableDense } from './lib/dense'
 import { useSettings } from './lib/contexts'
+import { useT } from './i18n'
 
 const NAV = [
   { to: '/', label: 'Check', end: true },
@@ -24,19 +25,48 @@ const NAV = [
 
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform)
 
-function ThemeToggle() {
+function ThemeToggle({ labelled = false, className = '' }: { labelled?: boolean; className?: string }) {
   const { settings, update } = useSettings()
   const dark = settings.theme === 'dark' || (settings.theme === 'system' && window.matchMedia?.('(prefers-color-scheme: dark)').matches)
+  const { t } = useT()
+  const label = t(dark ? 'Switch to light theme' : 'Switch to dark theme')
+  const toggle = () => update({ theme: dark ? 'light' : 'dark' })
+  if (labelled) {
+    return (
+      <button type="button" className="nav__tool" onClick={toggle}>
+        <Icon name={dark ? 'sun' : 'moon'} size={18} /> {label}
+      </button>
+    )
+  }
   return (
-    <button type="button" className="icon-btn" onClick={() => update({ theme: dark ? 'light' : 'dark' })} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}>
+    <button type="button" className={`icon-btn ${className}`} onClick={toggle} aria-label={label}>
       <Icon name={dark ? 'sun' : 'moon'} />
+    </button>
+  )
+}
+
+function LangToggle() {
+  const { settings, update } = useSettings()
+  const hi = settings.lang === 'hi'
+  return (
+    <button
+      type="button"
+      className="lang-toggle"
+      onClick={() => update({ lang: hi ? 'en' : 'hi' })}
+      aria-label={hi ? 'Switch to English' : 'हिंदी में देखें'}
+      lang={hi ? 'en' : 'hi'}
+    >
+      {hi ? 'EN' : 'हिं'}
     </button>
   )
 }
 
 export default function App() {
   const { settings } = useSettings()
+  const { t } = useT()
   const location = useLocation()
+  // The first page is pre-rendered and already on screen: it should not fade in again.
+  const [firstPath] = useState(location.pathname)
   const [settingsOpen, setSettingsOpen] = useState(false)
   // The mobile menu belongs to the page it was opened on; navigating closes it.
   const [menuFor, setMenuFor] = useState<string | null>(null)
@@ -78,7 +108,7 @@ export default function App() {
       <ToastProvider>
         <AnalyzerProvider>
           <LawDrawerProvider>
-            <a className="skip" href="#main">Skip to content</a>
+            <a className="skip" href="#main">{t('Skip to content')}</a>
             <header className={`masthead ${scrolled ? 'is-scrolled' : ''}`}>
               <div className="container masthead__row">
                 <Link to="/" className="wordmark">
@@ -88,24 +118,30 @@ export default function App() {
                 <nav className={`nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main">
                   {NAV.map((n) => (
                     <NavLink key={n.to} to={n.to} end={n.end} className="nav__link">
-                      {n.label}
+                      {t(n.label)}
                     </NavLink>
                   ))}
+                  <div className="nav__extra">
+                    <button type="button" className="nav__tool" onClick={() => setSettingsOpen(true)}><Icon name="settings" size={18} /> {t('Settings')}</button>
+                    <ThemeToggle labelled />
+                    <a className="nav__tool" href={REPO} target="_blank" rel="noreferrer"><Icon name="github" size={18} /> {t('Source on GitHub')}</a>
+                  </div>
                 </nav>
                 <div className="masthead__tools">
                   <button type="button" className="search-trigger" onClick={openPalette}>
                     <Icon name="search" size={16} />
-                    <span className="search-trigger__text">Search</span>
+                    <span className="search-trigger__text">{t('Search')}</span>
                     <kbd className="kbd">{isMac ? '⌘' : 'Ctrl'} K</kbd>
                   </button>
-                  <ThemeToggle />
-                  <button type="button" className="icon-btn" onClick={() => setSettingsOpen(true)} aria-label="Settings">
+                  <LangToggle />
+                  <ThemeToggle className="hide-sm" />
+                  <button type="button" className="icon-btn hide-sm" onClick={() => setSettingsOpen(true)} aria-label={t('Settings')}>
                     <Icon name="settings" />
                   </button>
-                  <a className="icon-btn hide-sm" href={REPO} target="_blank" rel="noreferrer" aria-label="Source code on GitHub">
+                  <a className="icon-btn hide-sm" href={REPO} target="_blank" rel="noreferrer" aria-label={t('Source on GitHub')}>
                     <Icon name="github" />
                   </a>
-                  <button type="button" className="icon-btn nav-toggle" aria-expanded={menuOpen} aria-label="Menu" onClick={() => setMenuOpen((o) => !o)}>
+                  <button type="button" className="icon-btn nav-toggle" aria-expanded={menuOpen} aria-label={t('Menu')} onClick={() => setMenuOpen((o) => !o)}>
                     <Icon name={menuOpen ? 'close' : 'menu'} />
                   </button>
                 </div>
@@ -113,17 +149,14 @@ export default function App() {
             </header>
 
             <main id="main" ref={main} tabIndex={-1}>
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={location.pathname}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  <Outlet />
-                </motion.div>
-              </AnimatePresence>
+              <motion.div
+                key={location.pathname}
+                initial={location.pathname === firstPath ? false : { opacity: 0.001, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <Outlet />
+              </motion.div>
             </main>
 
             <footer className="colophon">
@@ -132,30 +165,30 @@ export default function App() {
                   <div className="colophon__brand">
                     <p className="colophon__mark">Kiraya</p>
                     <p className="colophon__note">
-                      Rent agreements read against the law of Maharashtra, Karnataka and Delhi. Free, open source, and private by design: nothing you check leaves your browser.
+                      {t('Rent agreements read against the law of Maharashtra, Karnataka and Delhi. Free, open source, and private by design: nothing you check leaves your browser.')}
                     </p>
                   </div>
                   <nav className="colophon__col" aria-label="Product">
-                    <p className="colophon__h">Product</p>
-                    <Link to="/">Check an agreement</Link>
-                    <Link to="/law">Law library</Link>
-                    <Link to="/history">Your reports</Link>
+                    <p className="colophon__h">{t('Product')}</p>
+                    <Link to="/">{t('Check an agreement')}</Link>
+                    <Link to="/law">{t('Law library')}</Link>
+                    <Link to="/history">{t('Your reports')}</Link>
                   </nav>
                   <nav className="colophon__col" aria-label="Project">
-                    <p className="colophon__h">Project</p>
-                    <Link to="/method">How it works</Link>
-                    <Link to="/benchmark">Benchmark</Link>
-                    <a href={REPO} target="_blank" rel="noreferrer">Source on GitHub</a>
+                    <p className="colophon__h">{t('Project')}</p>
+                    <Link to="/method">{t('How it works')}</Link>
+                    <Link to="/benchmark">{t('Benchmark')}</Link>
+                    <a href={REPO} target="_blank" rel="noreferrer">{t('Source on GitHub')}</a>
                   </nav>
                   <nav className="colophon__col" aria-label="Help">
-                    <p className="colophon__h">Help</p>
-                    <a href={`${REPO}/issues/new`} target="_blank" rel="noreferrer">Report a problem</a>
-                    <button type="button" className="linkish" onClick={() => setSettingsOpen(true)}>Settings</button>
+                    <p className="colophon__h">{t('Help')}</p>
+                    <a href={`${REPO}/issues/new`} target="_blank" rel="noreferrer">{t('Report a problem')}</a>
+                    <button type="button" className="linkish" onClick={() => setSettingsOpen(true)}>{t('Settings')}</button>
                   </nav>
                 </div>
                 <div className="colophon__bottom">
-                  <p>Legal information, not legal advice. For a disputed or high-value tenancy, speak to a lawyer.</p>
-                  <p>Built by Lakshay Bansal. MIT licence.</p>
+                  <p>{t('Legal information, not legal advice. For a disputed or high-value tenancy, speak to a lawyer.')}</p>
+                  <p>{t('Built by Lakshay Bansal. MIT licence.')}</p>
                 </div>
               </div>
             </footer>

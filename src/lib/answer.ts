@@ -1,7 +1,10 @@
 import { classifyTopics } from '../engine/classify'
+import { withEnglishTerms } from '../engine/hindi'
 import { retrieve, tokenize } from '../engine/retrieve'
 import type { Clause, Finding, Report, RetrievedChunk } from '../engine/types'
 import { STATES } from '../engine/types'
+import { findingText } from '../i18n/findings'
+import { provisionTitle } from '../i18n/provisions'
 import { CHUNK_BY_ID } from '../kb/statutes'
 
 /**
@@ -38,6 +41,8 @@ function rankClauses(report: Report, question: string, k: number): Clause[] {
 }
 
 export async function ground(report: Report, question: string): Promise<Grounding> {
+  // A question in Hindi is matched through its English legal terms.
+  question = withEnglishTerms(question)
   const draft = /\b(draft|write|letter|message|email|whatsapp|request)\b/i.test(question)
   const overview = /\b(most|main|biggest|important|overall|summar|should i sign|safe to sign|what.*change|which.*change|red flags?|problems?)\b/i.test(question)
   const intent: Grounding['intent'] = draft ? 'draft' : overview ? 'overview' : 'specific'
@@ -60,59 +65,88 @@ export async function ground(report: Report, question: string): Promise<Groundin
   return { provisions, clauses, findings: findings.slice(0, 6), intent }
 }
 
-export function letterFor(r: Report): string {
+type Lang = 'en' | 'hi'
+
+const clauseLabel = (r: Report, f: Finding, lang: Lang) => {
+  const l = r.clauses.find((c) => c.id === f.clauseId)?.label
+  if (!l || !/^\d/.test(l)) return null
+  return `${lang === 'hi' ? 'शर्त' : 'Clause'} ${l.replace(/\.$/, '')}`
+}
+
+export function letterFor(r: Report, lang: Lang = 'en'): string {
   const asks = r.findings.filter((f) => (f.severity === 'red' || f.severity === 'amber') && f.ask)
-  const label = (f: Finding) => r.clauses.find((c) => c.id === f.clauseId)?.label
-  return [
-    'Dear Sir/Madam,',
-    '',
-    'Thank you for sharing the draft agreement. Before signing, I would like to request the following changes:',
-    '',
-    ...asks.map((f, i) => `${i + 1}. ${label(f) && /^\d/.test(label(f)!) ? `Clause ${label(f)!.replace(/\.$/, '')}: ` : ''}${f.title}. ${f.ask}`),
-    '',
-    'I am happy to discuss these. Please share a revised draft.',
-    '',
-    'Regards,',
-  ].join('\n')
+  const items = asks.map((f, i) => {
+    const t = findingText(f, r, lang)
+    const where = clauseLabel(r, f, lang)
+    return `${i + 1}. ${where ? `${where}: ` : ''}${t.title}. ${t.ask ?? ''}`.trim()
+  })
+  if (lang === 'hi') {
+    return ['आदरणीय महोदय/महोदया,', '', 'समझौते का मसौदा भेजने के लिए धन्यवाद। साइन करने से पहले मैं ये बदलाव चाहूँगा/चाहूँगी:', '', ...items, '', 'मैं इन पर बात करने के लिए तैयार हूँ। कृपया संशोधित मसौदा भेजें।', '', 'सादर,'].join('\n')
+  }
+  return ['Dear Sir/Madam,', '', 'Thank you for sharing the draft agreement. Before signing, I would like to request the following changes:', '', ...items, '', 'I am happy to discuss these. Please share a revised draft.', '', 'Regards,'].join('\n')
+}
+
+const ANSWER = {
+  en: {
+    draft: (n: number) => `Here is a message you can send, built from the ${n} terms worth changing:`,
+    noDraft: 'Nothing in this agreement was flagged as needing a change, so there is no request letter to draft.',
+    noIssues: 'No term in this agreement was flagged as unlawful or one-sided by the checks Kiraya runs. That is not a legal approval; it means none of its rules fired.',
+    someRed: (red: number, rest: number) => `${red} ${red === 1 ? 'term needs' : 'terms need'} fixing before you sign, and ${rest} more are worth negotiating.`,
+    noRed: (n: number) => `Nothing looks unlawful, but ${n} ${n === 1 ? 'term leans' : 'terms lean'} the landlord’s way.`,
+    whole: 'The agreement',
+    says: (q: string) => ` says “${q}”`,
+    nothingLaw: 'Kiraya’s law library has nothing on that question. A lawyer is the right person to ask.',
+    closest: (c: string) => `Nothing was flagged on this. The closest clause is ${c}. What the law says:`,
+    preamble: 'in the preamble',
+    clause: (l: string) => `clause ${l}`,
+    noFlag: 'Nothing in the agreement was flagged on this. What the law says:',
+  },
+  hi: {
+    draft: (n: number) => `यह संदेश भेज सकते हैं, बदलने लायक़ ${n} शर्तों से बना:`,
+    noDraft: 'इस समझौते में बदलने लायक़ कोई शर्त नहीं मिली, इसलिए अनुरोध पत्र की ज़रूरत नहीं।',
+    noIssues: 'किराया की जाँचों में कोई शर्त ग़ैरक़ानूनी या एकतरफ़ा नहीं मिली। यह क़ानूनी मंज़ूरी नहीं है; बस इसका कोई नियम लागू नहीं हुआ।',
+    someRed: (red: number, rest: number) => `साइन से पहले ${red} ${red === 1 ? 'शर्त ठीक करानी है' : 'शर्तें ठीक करानी हैं'}, और ${rest} पर मोलभाव करना चाहिए।`,
+    noRed: (n: number) => `कुछ ग़ैरक़ानूनी नहीं दिखता, पर ${n} ${n === 1 ? 'शर्त' : 'शर्तें'} मकान-मालिक के पक्ष में ${n === 1 ? 'झुकी है' : 'झुकी हैं'}।`,
+    whole: 'समझौता',
+    says: (q: string) => ` में लिखा है “${q}”`,
+    nothingLaw: 'किराया की क़ानून लाइब्रेरी में इस सवाल पर कुछ नहीं है। इसके लिए किसी वकील से पूछें।',
+    closest: (c: string) => `इस पर कोई चेतावनी नहीं मिली। सबसे क़रीबी ${c} है। क़ानून क्या कहता है:`,
+    preamble: 'प्रस्तावना',
+    clause: (l: string) => `शर्त ${l}`,
+    noFlag: 'समझौते में इस पर कोई चेतावनी नहीं मिली। क़ानून क्या कहता है:',
+  },
 }
 
 /** Instant answer with no model at all: assembled from the findings and retrieved provisions. */
-export function extractiveAnswer(report: Report, g: Grounding): string {
+export function extractiveAnswer(report: Report, g: Grounding, lang: Lang = 'en'): string {
+  const A = ANSWER[lang]
   const cites = (ids: string[]) => ids.map((id) => `[${id}]`).join(' ')
-  const label = (f: Finding) => {
-    const l = report.clauses.find((c) => c.id === f.clauseId)?.label
-    return l && /^\d/.test(l) ? `Clause ${l.replace(/\.$/, '')}` : 'The agreement'
-  }
-  if (g.intent === 'draft') {
-    return g.findings.length
-      ? `Here is a message you can send, built from the ${g.findings.length} terms worth changing:\n\n${letterFor(report)}`
-      : 'Nothing in this agreement was flagged as needing a change, so there is no request letter to draft.'
-  }
+  const label = (f: Finding) => clauseLabel(report, f, lang) ?? A.whole
+  const text = (f: Finding) => findingText(f, report, lang)
+  if (g.intent === 'draft') return g.findings.length ? `${A.draft(g.findings.length)}\n\n${letterFor(report, lang)}` : A.noDraft
   if (g.intent === 'overview') {
-    if (!g.findings.length) return 'No term in this agreement was flagged as unlawful or one-sided by the checks Kiraya runs. That is not a legal approval; it means none of its rules fired.'
-    const red = g.findings.filter((f) => f.severity === 'red')
-    const parts = [
-      red.length
-        ? `${red.length} ${red.length === 1 ? 'term needs' : 'terms need'} fixing before you sign, and ${g.findings.length - red.length} more are worth negotiating.`
-        : `Nothing looks unlawful, but ${g.findings.length} ${g.findings.length === 1 ? 'term leans' : 'terms lean'} the landlord’s way.`,
-      ...g.findings.slice(0, 5).map((f) => `${label(f)}: ${f.title}. ${f.ask ?? ''} ${cites(f.citations.slice(0, 2))}`.trim()),
-    ]
-    return parts.join('\n\n')
+    if (!g.findings.length) return A.noIssues
+    const red = g.findings.filter((f) => f.severity === 'red').length
+    return [
+      red ? A.someRed(red, g.findings.length - red) : A.noRed(g.findings.length),
+      ...g.findings.slice(0, 5).map((f) => `${label(f)}: ${text(f).title}. ${text(f).ask ?? ''} ${cites(f.citations.slice(0, 2))}`.trim()),
+    ].join('\n\n')
   }
   if (g.findings.length) {
     return g.findings
       .slice(0, 3)
-      .map((f) => `${label(f)}${f.quote ? ` says “${f.quote}”` : ''}. ${firstSentences(f.detail)} ${f.ask ?? ''} ${cites(f.citations.slice(0, 2))}`.replace(/\s+/g, ' ').trim())
+      .map((f) => `${label(f)}${f.quote ? A.says(f.quote) : ''}${lang === 'hi' ? '।' : '.'} ${firstSentences(text(f).detail)} ${text(f).ask ?? ''} ${cites(f.citations.slice(0, 2))}`.replace(/\s+/g, ' ').trim())
       .join('\n\n')
   }
   const top = g.provisions.slice(0, 2)
-  if (!top.length) return 'Kiraya’s law library has nothing on that question. A lawyer is the right person to ask.'
-  const intro = g.clauses[0] ? `Nothing was flagged on this. The closest clause is ${/^\d/.test(g.clauses[0].label) ? `clause ${g.clauses[0].label.replace(/\.$/, '')}` : 'in the preamble'}. What the law says:` : 'Nothing in the agreement was flagged on this. What the law says:'
-  return [intro, ...top.map((h) => `${h.chunk.title}. ${firstSentences(h.chunk.text)} [${h.chunk.id}]`)].join('\n\n')
+  if (!top.length) return A.nothingLaw
+  const first = g.clauses[0]
+  const intro = first ? A.closest(/^\d/.test(first.label) ? A.clause(first.label.replace(/\.$/, '')) : A.preamble) : A.noFlag
+  return [intro, ...top.map((h) => `${provisionTitle(h.chunk, lang)}. ${firstSentences(h.chunk.text)} [${h.chunk.id}]`)].join('\n\n')
 }
 
 /** Compact prompt for a small on-device model: only the retrieved passages, never the whole agreement. */
-export function localMessages(report: Report, g: Grounding, history: Array<{ role: 'user' | 'assistant'; content: string }>, question: string) {
+export function localMessages(report: Report, g: Grounding, history: Array<{ role: 'user' | 'assistant'; content: string }>, question: string, lang: Lang = 'en') {
   const provisions = [...new Set([...g.findings.flatMap((f) => f.citations), ...g.provisions.map((h) => h.chunk.id)])]
     .slice(0, 6)
     .map((id) => CHUNK_BY_ID[id])
@@ -125,7 +159,7 @@ export function localMessages(report: Report, g: Grounding, history: Array<{ rol
 
 Rules:
 1. Use ONLY the facts below. The CHECKS are reliable; base your answer on them first.
-2. Write 2 to 4 short sentences in plain English.
+2. Write 2 to 4 short sentences in ${lang === 'hi' ? 'simple Hindi, in Devanagari script' : 'plain English'}.
 3. End every sentence that states the law with the id in square brackets that supports it, copied exactly, for example [ica-74].
 4. If the facts do not answer the question, say so and suggest asking a lawyer. Never invent a section number.
 
@@ -145,11 +179,11 @@ ${provisions.join('\n')}`
  * keeps a list of the sources it was given; an uncited one is followed by the rule
  * engine's own cited answer, labelled as the thing to check it against.
  */
-export function finalizeLocalAnswer(raw: string, report: Report, g: Grounding): string {
+export function finalizeLocalAnswer(raw: string, report: Report, g: Grounding, lang: Lang = 'en'): string {
   const text = raw.trim()
-  if (!text) return extractiveAnswer(report, g)
+  if (!text) return extractiveAnswer(report, g, lang)
   const known = [...text.matchAll(/\[([a-z]{2,5}-[a-z0-9-]+)\]/g)].some((m) => CHUNK_BY_ID[m[1]])
-  if (!known) return `${text}\n\nThe model cited no source, so check it against what the rule engine found:\n\n${extractiveAnswer(report, g)}`
+  if (!known) return `${text}\n\n${lang === 'hi' ? 'मॉडल ने कोई स्रोत नहीं दिया, इसलिए इसे रूल इंजन के नतीजों से मिलाकर देखें:' : 'The model cited no source, so check it against what the rule engine found:'}\n\n${extractiveAnswer(report, g, lang)}`
   const sources = [...new Set([...g.findings.flatMap((f) => f.citations), ...g.provisions.map((h) => h.chunk.id)])].slice(0, 4)
-  return `${text}\n\nSources given to the model: ${sources.map((s) => `[${s}]`).join(' ')}`
+  return `${text}\n\n${lang === 'hi' ? 'मॉडल को दिए गए स्रोत:' : 'Sources given to the model:'} ${sources.map((s) => `[${s}]`).join(' ')}`
 }

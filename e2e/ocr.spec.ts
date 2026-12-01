@@ -36,7 +36,7 @@ test('a text PDF is read and checked', async ({ page, browser }) => {
 
   await page.goto('./')
   await page.locator('input[type=file]').setInputFiles(pdf)
-  await expect(page).toHaveURL(/#\/report\//, { timeout: 30_000 })
+  await expect(page).toHaveURL(/\/report\//, { timeout: 30_000 })
   await expect(page.getByText('Landlord may cut water or electricity').first()).toBeVisible()
   await expect(page.getByText('No registration, though Maharashtra requires it').first()).toBeVisible()
 })
@@ -52,6 +52,6 @@ test('a photo of an agreement is read with OCR', async ({ page, browser }) => {
 
   await page.goto('./')
   await page.locator('input[type=file]').setInputFiles(png)
-  await expect(page).toHaveURL(/#\/report\//, { timeout: 100_000 })
+  await expect(page).toHaveURL(/\/report\//, { timeout: 100_000 })
   await expect(page.getByText(/Landlord may cut water or electricity/).first()).toBeVisible()
 })

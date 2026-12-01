@@ -6,6 +6,7 @@ import { REPO } from '../lib/constants'
 import { copyText, useToast } from '../lib/contexts'
 import { Icon } from './Icon'
 import { Sheet } from './Sheet'
+import { useT } from '../i18n'
 
 type Label = Exclude<Severity, 'info'> | 'none'
 const LABELS: Array<{ value: Label; text: string }> = [
@@ -41,6 +42,7 @@ interface Row {
  */
 export function ContributeSheet({ report, open, onClose }: { report: Report; open: boolean; onClose: () => void }) {
   const toast = useToast()
+  const { t } = useT()
   const rows = useMemo<Row[]>(
     () =>
       report.clauses
@@ -64,7 +66,7 @@ export function ContributeSheet({ report, open, onClose }: { report: Report; ope
   const changed = rows.filter((r) => labels[r.id] && labels[r.id] !== r.predicted).length
 
   const jsonl = () => {
-    const stamp = Date.now().toString(36)
+    const stamp = crypto.randomUUID().slice(0, 8)
     return chosen
       .map((r, i) => JSON.stringify({ id: `real-${stamp}-${i + 1}`, state: report.state, topic: r.topic, severity: label(r), cite: null, text: r.text, source: 'contributed', kirayaSaid: r.predicted }))
       .join('\n')
@@ -82,17 +84,17 @@ export function ContributeSheet({ report, open, onClose }: { report: Report; ope
   const issue = `${REPO}/issues/new?${new URLSearchParams({ template: 'contribute-agreement.yml', title: `Real agreement: ${STATES[report.state].name}, ${chosen.length} clauses` }).toString()}`
 
   return (
-    <Sheet open={open} onClose={onClose} title="Contribute to the benchmark" wide>
+    <Sheet open={open} onClose={onClose} title={t('Contribute to the benchmark')} wide>
       <div className="contribute">
         <p className="contribute__lead">
-          Real agreements are the one thing the benchmark is missing. This turns yours into labelled clauses: names, addresses, phone, PAN and Aadhaar numbers are removed here on your device, and you correct any label Kiraya got wrong.
+          {t('Real agreements are the one thing the benchmark is missing. This turns yours into labelled clauses: names, addresses, phone, PAN and Aadhaar numbers are removed here on your device, and you correct any label Kiraya got wrong.')}
         </p>
         <p className="contribute__removed">
-          Removed:{' '}
+          {t('Removed')}:{' '}
           {redactions.length
             ? redactions.map((r) => `${r.count} ${KIND_LABEL[r.kind][r.count === 1 ? 0 : 1]}`).join(', ')
-            : 'nothing detected'}
-          . Read every clause below before sharing; the anonymiser is careful but not perfect.
+            : t('nothing detected')}
+          . {t('Read every clause below before sharing; the anonymiser is careful but not perfect.')}
         </p>
 
         <ol className="contribute__list">
@@ -101,19 +103,19 @@ export function ContributeSheet({ report, open, onClose }: { report: Report; ope
               <label className="contribute__include">
                 <input type="checkbox" checked={isIncluded(r)} onChange={(e) => setIncluded((s) => ({ ...s, [r.id]: e.target.checked }))} />
                 <span className="num">{r.label.replace(/\.$/, '')}</span>
-                <span className="visually-hidden">Include clause {r.label}</span>
+                <span className="visually-hidden">{t('Include clause {n}', { n: r.label })}</span>
               </label>
               <div className="contribute__body">
                 <p className="contribute__text">{r.text}</p>
                 <div className="contribute__meta">
                   <span className="contribute__topic">{TOPIC_LABEL[r.topic]}</span>
                   <label className="contribute__select">
-                    <span>Correct label</span>
+                    <span>{t('Correct label')}</span>
                     <select value={label(r)} onChange={(e) => setLabels((s) => ({ ...s, [r.id]: e.target.value as Label }))} disabled={!isIncluded(r)}>
                       {LABELS.map((l) => (
                         <option key={l.value} value={l.value}>
-                          {l.text}
-                          {l.value === r.predicted ? ' (Kiraya said)' : ''}
+                          {t(l.text)}
+                          {l.value === r.predicted ? ` (${t('Kiraya said')})` : ''}
                         </option>
                       ))}
                     </select>
@@ -126,29 +128,29 @@ export function ContributeSheet({ report, open, onClose }: { report: Report; ope
 
         <label className="contribute__agree">
           <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
-          <span>I have read the clauses above, they identify no one, and I am happy for them to be published under the MIT licence.</span>
+          <span>{t('I have read the clauses above, they identify no one, and I am happy for them to be published under the MIT licence.')}</span>
         </label>
 
         <div className="contribute__actions">
           <p className="contribute__count">
-            {chosen.length} clauses, {changed} label{changed === 1 ? '' : 's'} corrected
+            {t('{n} clauses, {c} labels corrected', { n: chosen.length, c: changed })}
           </p>
           <button
             type="button"
             className="btn btn--secondary btn--sm"
             disabled={!agreed || !chosen.length}
-            onClick={async () => toast((await copyText(jsonl())) ? 'Copied as JSONL' : 'Could not copy; use Download instead', 'ok')}
+            onClick={async () => toast((await copyText(jsonl())) ? t('Copied as JSONL') : t('Could not copy; use Download instead'), 'ok')}
           >
-            <Icon name="copy" size={16} /> Copy
+            <Icon name="copy" size={16} /> {t('Copy')}
           </button>
           <button type="button" className="btn btn--secondary btn--sm" disabled={!agreed || !chosen.length} onClick={download}>
-            <Icon name="file" size={16} /> Download .jsonl
+            <Icon name="file" size={16} /> {t('Download .jsonl')}
           </button>
           <a className={`btn btn--primary btn--sm ${!agreed || !chosen.length ? 'is-disabled' : ''}`} href={agreed && chosen.length ? issue : undefined} aria-disabled={!agreed || !chosen.length} target="_blank" rel="noreferrer">
-            Submit on GitHub <Icon name="external" size={16} />
+            {t('Submit on GitHub')} <Icon name="external" size={16} />
           </a>
         </div>
-        <p className="contribute__note">Submitting opens a GitHub issue where you paste or attach the file. Nothing is sent from this page.</p>
+        <p className="contribute__note">{t('Submitting opens a GitHub issue where you paste or attach the file. Nothing is sent from this page.')}</p>
       </div>
     </Sheet>
   )

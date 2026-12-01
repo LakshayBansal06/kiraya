@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 /** Automated accessibility audit (WCAG 2.1 A and AA) on every page, in both themes. */
-const PAGES = ['./', './#/law', './#/benchmark', './#/method', './#/history']
+const PAGES = ['./', './law', './benchmark', './method', './history']
 
 for (const theme of ['light', 'dark'] as const) {
   for (const path of PAGES) {
@@ -27,7 +27,7 @@ for (const theme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
     await page.goto('./')
     await page.getByRole('button', { name: /Mumbai/ }).click()
-    await expect(page).toHaveURL(/#\/report\//)
+    await expect(page).toHaveURL(/\/report\//)
     await page.waitForLoadState('networkidle')
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
     const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')

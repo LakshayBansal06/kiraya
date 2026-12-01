@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { CLAUSE_RULES } from '../engine/rules'
 import { KB_SNAPSHOT, STATUTES } from '../kb/statutes'
+import { usePageMeta } from '../lib/meta'
+import { useT } from '../i18n'
 
 const STAGES = [
   { n: '01', name: 'Read', what: 'PDF text layers with pdf.js, scanned pages and photos with Tesseract OCR, Word files with Mammoth. All in the browser; nothing is uploaded.' },
@@ -12,10 +14,13 @@ const STAGES = [
 ]
 
 export default function Method() {
+  usePageMeta('How it works', 'How Kiraya reads a rent agreement: OCR, clause segmentation, deterministic rules, state-filtered hybrid retrieval and free on-device answers.')
+  const { t, lang } = useT()
   const primary = STATUTES.filter((c) => c.verification === 'primary').length
   const reviewed = STATUTES.filter((c) => c.review).length
   return (
     <div className="container page">
+      {lang === 'hi' && <p className="lang-note" lang="hi">{t('This page is in English: it describes how the system is built and measured.')}</p>}
       <header className="page__head">
         <h1>How Kiraya reads an agreement.</h1>
         <p className="lead">Rules decide, retrieval explains, a language model only answers questions.</p>

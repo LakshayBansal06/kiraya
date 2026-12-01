@@ -791,3 +791,36 @@ p .cite { min-height: 24px; margin: 0 var(--space-3xs); vertical-align: 1px; fon
 .real-empty p:last-child { color: var(--color-ink-2); }
 .provision__review { grid-column: 1 / -1; }
 .provision__review { grid-column: 1 / -1; }
+
+/* ═══════════ Phone header, skeletons, small labels ═══════════ */
+.nav__extra { display: none; }
+.nav__tool { display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 48px; padding: 0; border: 0; background: none; color: var(--color-ink-2); font: 500 var(--text-md)/1 var(--font-body); text-decoration: none; cursor: pointer; }
+.nav__tool:hover { color: var(--color-ink); }
+@media (max-width: 64rem) {
+  .nav__extra { display: grid; gap: 0; margin-top: var(--space-xs); padding-top: var(--space-xs); }
+}
+@media (min-width: 40.0625rem) and (max-width: 64rem) { .nav__extra { display: none; } }
+
+.skeleton { display: grid; gap: var(--space-md); }
+.skeleton__bar { display: block; height: 16px; max-width: 64ch; background: linear-gradient(90deg, var(--color-paper-2) 0%, var(--color-paper-3) 50%, var(--color-paper-2) 100%); background-size: 200% 100%; animation: shimmer 1.4s var(--ease-in-out) infinite; }
+.skeleton__bar--title { height: 64px; max-width: 18ch; margin-bottom: var(--space-md); }
+.skeleton__bar--lead { height: 22px; max-width: 48ch; margin-bottom: var(--space-lg); }
+.skeleton__bar--short { max-width: 30ch; }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* The hairline display face breaks up below ~20px; small labels use the sans. */
+.clause__label { font: 500 var(--text-md)/1.3 var(--font-body); font-variation-settings: normal; }
+.demo__doc-title { font-variation-settings: 'opsz' 36; }
+
+/* ═══════════ Language ═══════════ */
+.lang-toggle {
+  display: inline-grid; place-items: center; min-width: 44px; height: 44px; padding: 0 var(--space-xs); border: 0; background: transparent; color: var(--color-ink);
+  font: 500 var(--text-sm)/1 var(--font-body); cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out);
+}
+.lang-toggle:hover { background: var(--color-paper-2); }
+:root[lang='hi-IN'] body { line-height: 1.65; }
+:root[lang='hi-IN'] h1, :root[lang='hi-IN'] h2, :root[lang='hi-IN'] h3 { line-height: 1.25; letter-spacing: 0; }
+:root[lang='hi-IN'] .hero h1 { font-size: clamp(2.6rem, 4.4vw + 0.4rem, 5.2rem); max-width: 12ch; }
+:root[lang='hi-IN'] .figure-item__n, :root[lang='hi-IN'] .sample-card__city { letter-spacing: 0; }
+.legal-en-note { font-size: var(--text-xs); color: var(--color-muted); }
+.lang-note { margin-bottom: var(--space-lg); padding: var(--space-sm) var(--space-md); background: var(--color-paper-2); font-size: var(--text-sm); color: var(--color-ink-2); max-width: 60rem; }

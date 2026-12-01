@@ -1,10 +1,11 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
+import { serviceWorker } from './scripts/pwa.ts'
 
-// Relative base so the build works on GitHub Pages under /kiraya/ and on any static host.
+// Served from /kiraya/ on GitHub Pages; real paths (no hash routes) need an absolute base.
 export default defineConfig({
-  base: './',
-  plugins: [react()],
+  base: '/kiraya/',
+  plugins: [react(), serviceWorker()],
   worker: { format: 'es' },
   optimizeDeps: { exclude: ['@huggingface/transformers'] },
   build: {

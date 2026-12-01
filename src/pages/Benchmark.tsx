@@ -1,5 +1,7 @@
 import { motion } from 'motion/react'
 import bench from '../data/benchmark.json'
+import { usePageMeta } from '../lib/meta'
+import { useT } from '../i18n'
 
 type Sev = 'red' | 'amber' | 'green' | 'none'
 const SEVS: Sev[] = ['red', 'amber', 'green', 'none']
@@ -74,6 +76,8 @@ const HEAD = (
 )
 
 export default function Benchmark() {
+  usePageMeta('Benchmark', 'How accurate Kiraya is: a blind held-out test set, rules against a learned classifier, and retrieval measured three ways. Every miss is listed.')
+  const { t, lang } = useT()
   const dev = bench.clauses.dev as Split
   const test = bench.clauses.test as Split
   const cls = bench.classifier as null | { policy: { minConfidence: number; minSimilarity: number }; dev: { knn: Split; ensemble: Split }; test: { knn: Split; ensemble: Split } }
@@ -82,6 +86,7 @@ export default function Benchmark() {
 
   return (
     <div className="container page">
+      {lang === 'hi' && <p className="lang-note" lang="hi">{t('This page is in English: it describes how the system is built and measured.')}</p>}
       <header className="page__head">
         <h1>The benchmark.</h1>
         <p className="lead">

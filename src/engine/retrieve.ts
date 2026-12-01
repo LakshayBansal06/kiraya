@@ -1,5 +1,6 @@
 import { STATUTES } from '../kb/statutes'
 import { classifyTopics } from './classify'
+import { withEnglishTerms } from './hindi'
 import type { Jurisdiction, LawChunk, RetrievedChunk, StateCode, Topic } from './types'
 
 /**
@@ -44,7 +45,7 @@ function stem(w: string): string {
 }
 
 export function tokenize(text: string): string[] {
-  let t = text.toLowerCase().replace(/[’']/g, '')
+  let t = withEnglishTerms(text).toLowerCase().replace(/[’']/g, '')
   for (const [re, rep] of SYNONYMS) t = t.replace(re, (m) => `${m} ${rep}`)
   return t
     .split(/[^a-z0-9₹]+/)
@@ -166,7 +167,7 @@ function fuse(query: string, opts: RetrieveOptions, dense: Map<string, number> |
   }
 
   if (mode === 'hybrid') {
-    const topics = opts.topics ?? classifyTopics(query)
+    const topics = opts.topics ?? classifyTopics(withEnglishTerms(query))
     if (topics.length) {
       const primary = new Set(topics.slice(0, 2))
       STATUTES.filter(allow)

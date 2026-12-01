@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && tsx scripts/prerender.ts",
+    "lighthouse": "npx -y @lhci/cli@0.16.1 autorun",
     "lint": "oxlint --deny-warnings",
     "preview": "vite preview",
     "test": "vitest run",

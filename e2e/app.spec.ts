@@ -30,7 +30,7 @@ test('a sample produces a report with verdict, findings and citations', async ({
   const errors = watchErrors(page)
   await page.goto('./')
   await page.getByRole('button', { name: /New Delhi/ }).click()
-  await expect(page).toHaveURL(/#\/report\//)
+  await expect(page).toHaveURL(/\/report\//)
   await expect(page.getByRole('heading', { level: 1, name: /Lajpat Nagar/ })).toBeVisible()
   await expect(page.getByText('Fix first').first()).toBeVisible()
   await expect(page.getByText(/Detected from “(New )?Delhi”/)).toBeVisible()
@@ -63,7 +63,7 @@ test('pasted text is checked and the state is detected', async ({ page }) => {
   ].join('\n')
   await page.getByLabel('Agreement text').fill(text)
   await page.getByRole('button', { name: 'Check this text' }).click()
-  await expect(page).toHaveURL(/#\/report\//)
+  await expect(page).toHaveURL(/\/report\//)
   await expect(page.getByText('Detected from “Bengaluru”').or(page.getByText('Detected from “Karnataka”'))).toBeVisible()
   await expect(page.getByText('Deposit is not refundable').first()).toBeVisible()
 })
@@ -71,7 +71,7 @@ test('pasted text is checked and the state is detected', async ({ page }) => {
 test('instant answers cite provisions', async ({ page }) => {
   await page.goto('./')
   await page.getByRole('button', { name: /Mumbai/ }).click()
-  await expect(page).toHaveURL(/#\/report\//)
+  await expect(page).toHaveURL(/\/report\//)
   const isMobile = (page.viewportSize()?.width ?? 1000) < 700
   if (isMobile) await page.getByRole('radio', { name: 'Ask' }).click()
   else await page.getByRole('tab', { name: 'Ask about it' }).click()
@@ -91,14 +91,14 @@ test('command palette searches the law', async ({ page }) => {
 })
 
 test('law library search is filtered to the chosen state', async ({ page }) => {
-  await page.goto('./#/law?q=landlord%20cut%20off%20water&state=DL')
+  await page.goto('./law?q=landlord%20cut%20off%20water&state=DL')
   const results = page.getByRole('region', { name: 'Search results' })
   await expect(results.getByText('Most relevant in Delhi')).toBeVisible()
   await expect(results.getByText(/MRC Act/)).toHaveCount(0)
 })
 
 test('benchmark page renders the measured results', async ({ page }) => {
-  await page.goto('./#/benchmark')
+  await page.goto('./benchmark')
   await expect(page.getByRole('heading', { name: 'The benchmark.' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Rules, a learned classifier, or both' })).toBeVisible()
   await expect(page.getByRole('row', { name: /Hybrid, rank-fused/ }).first()).toBeVisible()
@@ -107,7 +107,7 @@ test('benchmark page renders the measured results', async ({ page }) => {
 test('contributing a report shows anonymised clauses and needs consent', async ({ page }) => {
   await page.goto('./')
   await page.getByRole('button', { name: /New Delhi/ }).click()
-  await expect(page).toHaveURL(/#\/report\//)
+  await expect(page).toHaveURL(/\/report\//)
   await page.getByRole('button', { name: 'Contribute to the benchmark' }).click()
   const sheet = page.getByRole('dialog', { name: 'Contribute to the benchmark' })
   await expect(sheet).toBeVisible()
@@ -121,4 +121,53 @@ test('contributing a report shows anonymised clauses and needs consent', async (
   const file = page.waitForEvent('download')
   await download.click()
   expect((await file).suggestedFilename()).toMatch(/^kiraya-real-dl-\d+-clauses\.jsonl$/)
+})
+
+test('Hindi switches the interface and the report, and is remembered', async ({ page }) => {
+  const errors = watchErrors(page)
+  await page.goto('./')
+  await page.getByRole('button', { name: 'हिंदी में देखें' }).click()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'hi-IN')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/[ऀ-ॿ]/)
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'hi-IN')
+  await page.goto('./law')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/[ऀ-ॿ]/)
+  await page.getByRole('button', { name: 'Switch to English' }).click()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en-IN')
+  expect(errors).toEqual([])
+})
+
+test('clean URLs: deep links, legacy hash links and report reloads all work', async ({ page }) => {
+  const errors = watchErrors(page)
+  await page.goto('./law?q=deposit')
+  await expect(page).toHaveURL(/\/kiraya\/law\?q=deposit/)
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+
+  await page.goto('./#/method')
+  await expect(page).toHaveURL(/\/kiraya\/method$/)
+  await expect(page.getByRole('heading', { level: 1, name: /How Kiraya reads/ })).toBeVisible()
+
+  await page.goto('./')
+  await page.getByRole('button', { name: /New Delhi/ }).click()
+  await expect(page).toHaveURL(/\/report\//)
+  await page.reload()
+  await expect(page.getByRole('heading', { level: 1, name: /Lajpat Nagar/ })).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('installable, and opens offline after the first visit', async ({ page, context }) => {
+  await page.goto('./')
+  const manifest = await page.request.get('./manifest.webmanifest')
+  expect((await manifest.json()).icons.length).toBeGreaterThan(1)
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready
+  })
+  await page.reload()
+  await context.setOffline(true)
+  await page.goto('./law')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await page.getByRole('link', { name: 'Kiraya', exact: false }).first().click()
+  await expect(page.getByRole('heading', { level: 1, name: /Read the rent agreement/ })).toBeVisible()
+  await context.setOffline(false)
 })

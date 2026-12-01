@@ -8,7 +8,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
-    baseURL: 'http://localhost:4173/',
+    baseURL: 'http://localhost:4173/kiraya/',
     trace: 'retain-on-failure',
   },
   projects: [
@@ -16,8 +16,8 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'] }, testIgnore: /ocr|a11y/ },
   ],
   webServer: {
-    command: 'npx vite build && npx vite preview --port 4173 --strictPort',
-    port: 4173,
+    command: 'npx vite build && npx tsx scripts/prerender.ts && npx vite preview --port 4173 --strictPort --bypass-lock',
+    url: 'http://localhost:4173/kiraya/',
     timeout: 180_000,
     reuseExistingServer: !process.env.CI,
   },

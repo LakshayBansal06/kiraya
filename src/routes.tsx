@@ -1,18 +1,29 @@
-import { lazy, Suspense, type ReactNode } from 'react'
+import { Suspense, type ReactNode } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import App from './App'
 import Home from './pages/Home'
+import { split } from './lib/split'
 
-const ReportPage = lazy(() => import('./pages/Report'))
-const Library = lazy(() => import('./pages/Library'))
-const Benchmark = lazy(() => import('./pages/Benchmark'))
-const Method = lazy(() => import('./pages/Method'))
-const History = lazy(() => import('./pages/History'))
-const NotFound = lazy(() => import('./pages/NotFound'))
+const ReportPage = split('report')
+const Library = split('law')
+const Benchmark = split('benchmark')
+const Method = split('method')
+const History = split('history')
+const NotFound = split('notFound')
 
 function Page({ children }: { children: ReactNode }) {
   return (
-    <Suspense fallback={<div className="container page" aria-busy="true"><p className="muted">Loading…</p></div>}>
+    <Suspense
+      fallback={
+        <div className="container page skeleton" aria-busy="true" aria-label="Loading">
+          <span className="skeleton__bar skeleton__bar--title" />
+          <span className="skeleton__bar skeleton__bar--lead" />
+          <span className="skeleton__bar" />
+          <span className="skeleton__bar" />
+          <span className="skeleton__bar skeleton__bar--short" />
+        </div>
+      }
+    >
       {children}
     </Suspense>
   )

@@ -18,6 +18,8 @@ export interface Settings {
   defaultState: StateCode | 'auto'
   /** Show green and info findings as well as red and amber. */
   showFair: boolean
+  /** Interface language. Findings, letters and answers follow it; legal summaries stay in English. */
+  lang: 'en' | 'hi'
 }
 export interface SettingsCtx {
   settings: Settings

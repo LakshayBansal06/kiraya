@@ -16,6 +16,9 @@ import { STATES, type Finding, type Report, type Severity, type StateCode } from
 import { letterFor } from '../lib/answer'
 import { reportStore, useReport } from '../lib/reports'
 import { useSettings } from '../lib/contexts'
+import { usePageMeta } from '../lib/meta'
+import { useT } from '../i18n'
+import { findingText, monthsHi } from '../i18n/findings'
 
 const VERDICT: Record<Report['verdict'], { word: string; line: string }> = {
   negotiate: { word: 'Fix first', line: 'Some terms are likely unlawful or unenforceable. Get them changed before you sign.' },
@@ -37,46 +40,49 @@ function serialFor(r: Report) {
 }
 
 function Terms({ r }: { r: Report }) {
+  const { t, lang } = useT()
   const f = r.facts
-  const days = (d: number | null) => (d === null ? null : d % 30 === 0 && d >= 30 ? formatMonths(d / 30) : `${Math.round(d)} days`)
+  const months = (m: number) => (lang === 'hi' ? monthsHi(m) : formatMonths(m))
+  const days = (d: number | null) => (d === null ? null : d % 30 === 0 && d >= 30 ? months(d / 30) : lang === 'hi' ? `${Math.round(d)} दिन` : `${Math.round(d)} days`)
+  const none = t('Not found')
   const depositTone = f.depositMonths === null ? '' : f.depositMonths <= 2 ? 'ok' : 'warn'
   return (
     <dl className="terms">
       <div className="terms__item">
-        <dt>Rent</dt>
-        <dd className={f.monthlyRent ? 'num' : 'terms__none'}>{f.monthlyRent ? `${formatINR(f.monthlyRent)} a month` : 'Not found'}</dd>
+        <dt>{t('Rent')}</dt>
+        <dd className={f.monthlyRent ? 'num' : 'terms__none'}>{f.monthlyRent ? t('{v} a month', { v: formatINR(f.monthlyRent) }) : none}</dd>
       </div>
       <div className="terms__item">
-        <dt>Deposit</dt>
+        <dt>{t('Deposit')}</dt>
         <dd className={f.deposit || f.depositMonths ? 'num' : 'terms__none'}>
-          {f.deposit ? formatINR(f.deposit) : f.depositMonths ? formatMonths(f.depositMonths) : 'Not found'}
+          {f.deposit ? formatINR(f.deposit) : f.depositMonths ? months(f.depositMonths) : none}
           {f.depositMonths !== null && (
             <span className={`gauge gauge--${depositTone}`}>
               <span className="gauge__track" aria-hidden="true">
                 <span className="gauge__fill" style={{ ['--w' as string]: Math.min(1, f.depositMonths / 10) }} />
                 <span className="gauge__mark" style={{ ['--at' as string]: 0.2 }} />
               </span>
-              <span className="gauge__text">{formatMonths(f.depositMonths)} of rent; benchmark 2</span>
+              <span className="gauge__text">{t('{m} of rent; benchmark 2', { m: months(f.depositMonths) })}</span>
             </span>
           )}
         </dd>
       </div>
       <div className="terms__item">
-        <dt>Term</dt>
+        <dt>{t('Term')}</dt>
         <dd className={f.termMonths ? 'num' : 'terms__none'}>
-          {f.termMonths ? formatMonths(f.termMonths) : 'Not found'}
-          {f.lockInMonths && <span className="terms__sub">Lock-in {formatMonths(f.lockInMonths)}</span>}
+          {f.termMonths ? months(f.termMonths) : none}
+          {f.lockInMonths && <span className="terms__sub">{t('Lock-in {m}', { m: months(f.lockInMonths) })}</span>}
         </dd>
       </div>
       <div className="terms__item">
-        <dt>Notice</dt>
+        <dt>{t('Notice')}</dt>
         <dd className={f.tenantNoticeDays || f.landlordNoticeDays ? 'num' : 'terms__none'}>
-          {f.tenantNoticeDays || f.landlordNoticeDays ? <>You {days(f.tenantNoticeDays) ?? '?'}, landlord {days(f.landlordNoticeDays) ?? '?'}</> : 'Not found'}
+          {f.tenantNoticeDays || f.landlordNoticeDays ? t('You {a}, landlord {b}', { a: days(f.tenantNoticeDays) ?? t('not stated'), b: days(f.landlordNoticeDays) ?? t('not stated') }) : none}
         </dd>
       </div>
       <div className="terms__item">
-        <dt>Rent increase</dt>
-        <dd className={f.escalationPct ? 'num' : 'terms__none'}>{f.escalationPct ? `${f.escalationPct}% every ${formatMonths(f.escalationEveryMonths ?? 12)}` : 'Not found'}</dd>
+        <dt>{t('Rent increase')}</dt>
+        <dd className={f.escalationPct ? 'num' : 'terms__none'}>{f.escalationPct ? t('{p}% every {m}', { p: f.escalationPct, m: months(f.escalationEveryMonths ?? 12) }) : none}</dd>
       </div>
     </dl>
   )
@@ -85,6 +91,8 @@ function Terms({ r }: { r: Report }) {
 export default function ReportPage() {
   const { id } = useParams()
   const report = useReport(id)
+  usePageMeta(report ? report.title : 'Report not found')
+  const { t, lang } = useT()
   const navigate = useNavigate()
   const toast = useToast()
   const { settings } = useSettings()
@@ -166,9 +174,9 @@ export default function ReportPage() {
   if (!report) {
     return (
       <div className="container empty-state">
-        <h1>That report is not in this browser.</h1>
-        <p className="lead">Reports are kept only on the device that made them. Check the agreement again to rebuild it.</p>
-        <Link className="btn btn--primary" to="/">Check an agreement</Link>
+        <h1>{t('That report is not in this browser.')}</h1>
+        <p className="lead">{t('Reports are kept only on the device that made them. Check the agreement again to rebuild it.')}</p>
+        <Link className="btn btn--primary" to="/">{t('Check an agreement')}</Link>
       </div>
     )
   }
@@ -179,7 +187,7 @@ export default function ReportPage() {
     const next = await analyze({ text: report.text, title: report.title, state: s })
     reportStore.put({ ...next, id: report.id, createdAt: report.createdAt })
     setRerunning(false)
-    toast(`Re-checked under ${STATES[s].name} law`)
+    toast(t('Re-checked under {s} law', { s: t(STATES[s].name) }))
   }
 
   const label = (f: Finding) => report.clauses.find((c) => c.id === f.clauseId)?.label ?? null
@@ -188,10 +196,10 @@ export default function ReportPage() {
   const total = report.counts.red + report.counts.amber + report.counts.green || 1
   const countFor = (s: 'all' | Severity) =>
     s === 'all' ? report.findings.filter((f) => settings.showFair || f.severity === 'red' || f.severity === 'amber').length : s === 'green' ? report.counts.green + report.counts.info : report.counts[s]
-  const created = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(report.createdAt))
+  const created = new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(report.createdAt))
 
   const downloadLetter = () => {
-    const blob = new Blob([letterFor(report)], { type: 'text/plain;charset=utf-8' })
+    const blob = new Blob([letterFor(report, lang)], { type: 'text/plain;charset=utf-8' })
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
     a.download = `${report.title.replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-').toLowerCase() || 'agreement'}-request-letter.txt`
@@ -203,19 +211,19 @@ export default function ReportPage() {
     <div className={`report view-${view}`}>
       <header className="report__head container">
         <div className="report__intro">
-          <Link to="/history" className="back"><Icon name="back" size={16} /> All reports</Link>
+          <Link to="/history" className="back"><Icon name="back" size={16} /> {t('All reports')}</Link>
           <h1 className="report__title">{report.title}</h1>
           <div className="report__meta">
             <label className="state-select">
-              <span className="state-select__label">Law of</span>
+              <span className="state-select__label">{t('Law of')}</span>
               <select value={report.state} onChange={(e) => void changeState(e.target.value as StateCode)} disabled={rerunning} aria-describedby="state-source">
-                {(Object.keys(STATES) as StateCode[]).map((s) => <option key={s} value={s}>{STATES[s].name}</option>)}
+                {(Object.keys(STATES) as StateCode[]).map((s) => <option key={s} value={s}>{t(STATES[s].name)}</option>)}
               </select>
             </label>
             <span id="state-source" className="report__source">
-              {rerunning ? 'Re-checking…' : report.stateSource === 'detected' && report.facts.stateEvidence ? `Detected from “${report.facts.stateEvidence}”` : 'Chosen by you'}
+              {rerunning ? t('Re-checking…') : report.stateSource === 'detected' && report.facts.stateEvidence ? t('Detected from “{e}”', { e: report.facts.stateEvidence }) : t('Chosen by you')}
             </span>
-            <span className="report__source">{report.clauses.length} clauses, checked {created}</span>
+            <span className="report__source">{t('{n} clauses, checked {d}', { n: report.clauses.length, d: created })}</span>
           </div>
         </div>
 
@@ -226,10 +234,10 @@ export default function ReportPage() {
             animate={{ scale: 1, opacity: 1, rotate: -4 }}
             transition={{ type: 'spring', stiffness: 460, damping: 20, delay: 0.12 }}
           >
-            {v.word}
+            {t(v.word)}
           </motion.p>
-          <p className="verdict__line">{v.line}</p>
-          <div className="riskbar" role="img" aria-label={`${report.counts.red} to fix, ${report.counts.amber} to negotiate, ${report.counts.green} fair`}>
+          <p className="verdict__line">{t(v.line)}</p>
+          <div className="riskbar" role="img" aria-label={t('{r} to fix, {a} to negotiate, {g} fair', { r: report.counts.red, a: report.counts.amber, g: report.counts.green })}>
             {(['red', 'amber', 'green'] as const).map((s) =>
               report.counts[s] ? (
                 <motion.span
@@ -244,68 +252,68 @@ export default function ReportPage() {
             )}
           </div>
           <dl className="tally">
-            <div className="tally__item tally__item--red"><dd className="num">{report.counts.red}</dd><dt>to fix</dt></div>
-            <div className="tally__item tally__item--amber"><dd className="num">{report.counts.amber}</dd><dt>to negotiate</dt></div>
-            <div className="tally__item tally__item--green"><dd className="num">{report.counts.green}</dd><dt>fair</dt></div>
+            <div className="tally__item tally__item--red"><dd className="num">{report.counts.red}</dd><dt>{t('to fix')}</dt></div>
+            <div className="tally__item tally__item--amber"><dd className="num">{report.counts.amber}</dd><dt>{t('to negotiate')}</dt></div>
+            <div className="tally__item tally__item--green"><dd className="num">{report.counts.green}</dd><dt>{t('fair')}</dt></div>
           </dl>
         </div>
         <Terms r={report} />
         <div className="report__toolbar">
           <button
             type="button"
-            className="btn btn--secondary btn--sm"
+            className="btn btn--primary btn--sm"
             disabled={!asks}
-            onClick={async () => toast((await copyText(letterFor(report))) ? 'Request letter copied' : 'Could not copy the letter', 'ok')}
+            onClick={async () => toast((await copyText(letterFor(report, lang))) ? t('Request letter copied') : t('Could not copy the letter'), 'ok')}
           >
-            <Icon name="copy" size={16} /> Copy request letter
+            <Icon name="copy" size={16} /> {t('Copy request letter')}
           </button>
-          <button type="button" className="btn btn--secondary btn--sm" disabled={!asks} onClick={downloadLetter}>
-            <Icon name="file" size={16} /> Download letter
+          <button type="button" className="btn btn--quiet btn--sm" disabled={!asks} onClick={downloadLetter}>
+            <Icon name="file" size={16} /> {t('Download letter')}
           </button>
-          <button type="button" className="btn btn--secondary btn--sm" onClick={() => window.print()}>
-            <Icon name="print" size={16} /> Print or save PDF
+          <button type="button" className="btn btn--quiet btn--sm" onClick={() => window.print()}>
+            <Icon name="print" size={16} /> {t('Print or save PDF')}
           </button>
           <button type="button" className="btn btn--quiet btn--sm" onClick={() => setContributing(true)}>
-            <Icon name="chart" size={16} /> Contribute to the benchmark
+            <Icon name="chart" size={16} /> {t('Contribute to the benchmark')}
           </button>
         </div>
       </header>
 
       <div className="container view-switch">
         <Segmented<'doc' | 'findings' | 'ask'>
-          label="Show"
+          label={t('Show')}
           value={view}
           onChange={(next) => {
             setView(next)
             if (next !== 'doc') setTab(next === 'ask' ? 'ask' : 'findings')
           }}
-          options={[{ value: 'findings', label: `Findings ${shown.length}` }, { value: 'doc', label: 'Agreement' }, { value: 'ask', label: 'Ask' }]}
+          options={[{ value: 'findings', label: t('Findings {n}', { n: shown.length }) }, { value: 'doc', label: t('Agreement') }, { value: 'ask', label: t('Ask') }]}
         />
       </div>
 
       <div className="report__body container">
         <div className="report__doc">
-          <StampPaper serial={serialFor(report)} state={STATES[report.state].name}>
-            <DocumentView clauses={report.clauses} findings={report.findings} visible={visible} activeId={active} onPick={(fid) => pick(fid, 'doc')} />
+          <StampPaper serial={serialFor(report)} state={t(STATES[report.state].name)}>
+            <DocumentView clauses={report.clauses} findings={report.findings} visible={visible} activeId={active} onPick={(fid) => pick(fid, 'doc')} titleOf={(f) => findingText(f, report, lang).title} />
           </StampPaper>
         </div>
 
-        <aside className="rail" aria-label="Findings">
+        <aside className="rail" aria-label={t('Findings')}>
           <div className="rail__inner">
             <div className="tabs" role="tablist" aria-label="Report panels">
               <button type="button" role="tab" id="tab-findings" aria-selected={tab === 'findings'} aria-controls="panel-findings" className="tabs__tab" onClick={() => setTab('findings')}>
-                Findings <span className="num tabs__count">{shown.length}</span>
+                {t('Findings')} <span className="num tabs__count">{shown.length}</span>
               </button>
               <button type="button" role="tab" id="tab-ask" aria-selected={tab === 'ask'} aria-controls="panel-ask" className="tabs__tab" onClick={() => setTab('ask')}>
-                Ask about it
+                {t('Ask about it')}
               </button>
             </div>
 
             <div id="panel-findings" role="tabpanel" aria-labelledby="tab-findings" className="panel panel--findings" hidden={tab !== 'findings' && !printing}>
-              <div className="filters" role="group" aria-label="Filter findings">
+              <div className="filters" role="group" aria-label={t('Filter findings')}>
                 {FILTERS.filter((f) => settings.showFair || f.id !== 'green').map((f) => (
                   <button key={f.id} type="button" className="chip" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
-                    {f.label} <span className="chip__n num">{countFor(f.id)}</span>
+                    {t(f.label)} <span className="chip__n num">{countFor(f.id)}</span>
                   </button>
                 ))}
               </div>
@@ -328,10 +336,10 @@ export default function ReportPage() {
                   ))}
                 </motion.ul>
               ) : (
-                <p className="rail__empty">{filter === 'red' ? 'Nothing that needs fixing before you sign.' : 'No findings in this group.'}</p>
+                <p className="rail__empty">{t(filter === 'red' ? 'Nothing that needs fixing before you sign.' : 'No findings in this group.')}</p>
               )}
               <p className="rail__note">
-                <kbd className="kbd">J</kbd> <kbd className="kbd">K</kbd> move between findings. A clause with no flag has not been approved; it simply raised nothing Kiraya tests.
+                <kbd className="kbd">J</kbd> <kbd className="kbd">K</kbd> {t('move between findings. A clause with no flag has not been approved; it simply raised nothing Kiraya tests.')}
               </p>
             </div>
 
@@ -348,11 +356,11 @@ export default function ReportPage() {
           className="btn btn--quiet btn--sm"
           onClick={() => {
             reportStore.remove(report.id)
-            toast('Report deleted')
+            toast(t('Report deleted'))
             navigate('/history')
           }}
         >
-          <Icon name="trash" size={16} /> Delete this report
+          <Icon name="trash" size={16} /> {t('Delete this report')}
         </button>
       </div>
       <ContributeSheet report={report} open={contributing} onClose={() => setContributing(false)} />

@@ -3,10 +3,12 @@ import { useEffect, useRef, useState } from 'react'
 import { useAnalyzer } from '../lib/contexts'
 import { STEPS } from '../lib/run'
 import { Icon } from './Icon'
+import { useT } from '../i18n'
 
 /** Progress, paste and error states for a run, as one centred dialog over the page. */
 export function AnalyzeDialog() {
   const { phase, dismiss, runText } = useAnalyzer()
+  const { t } = useT()
   const [text, setText] = useState('')
   const [title, setTitle] = useState('')
   const box = useRef<HTMLDivElement>(null)
@@ -49,12 +51,12 @@ export function AnalyzeDialog() {
             {phase.kind === 'working' && (
               <div role="status" aria-live="polite">
                 <h2 id="dialog-title" className="dialog__title">{phase.name}</h2>
-                <p className="dialog__kicker">Checked on this device; nothing is uploaded.</p>
+                <p className="dialog__kicker">{t('Checked on this device; nothing is uploaded.')}</p>
                 <ol className="steps">
                   {STEPS.map((s, i) => (
                     <li key={s.id} className={`steps__item ${i < stepIndex ? 'is-done' : i === stepIndex ? 'is-current' : ''}`}>
                       <span className="steps__mark" aria-hidden="true">{i < stepIndex ? <Icon name="check" size={14} /> : <span className="num">{i + 1}</span>}</span>
-                      <span className="steps__label">{s.id === 'read' && phase.note ? phase.note : s.label}</span>
+                      <span className="steps__label">{s.id === 'read' && phase.note ? phase.note : t(s.label)}</span>
                       {i === stepIndex && s.id === 'read' && phase.fraction > 0 && phase.fraction < 1 && <span className="steps__pct num">{Math.round(phase.fraction * 100)}%</span>}
                     </li>
                   ))}
@@ -73,21 +75,21 @@ export function AnalyzeDialog() {
                 }}
               >
                 <div className="dialog__head">
-                  <h2 id="dialog-title" className="dialog__title">Paste the agreement</h2>
-                  <button type="button" className="icon-btn" onClick={dismiss} aria-label="Close"><Icon name="close" /></button>
+                  <h2 id="dialog-title" className="dialog__title">{t('Paste the agreement')}</h2>
+                  <button type="button" className="icon-btn" onClick={dismiss} aria-label={t('Close')}><Icon name="close" /></button>
                 </div>
                 <label className="field">
-                  <span className="field__label">Name, for your own reference</span>
+                  <span className="field__label">{t('Name, for your own reference')}</span>
                   <input className="input" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Flat in Indiranagar" />
                 </label>
                 <label className="field">
-                  <span className="field__label">Agreement text</span>
-                  <textarea className="input paste__area" value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste the whole agreement, clause numbers and all." />
+                  <span className="field__label">{t('Agreement text')}</span>
+                  <textarea className="input paste__area" value={text} onChange={(e) => setText(e.target.value)} placeholder={t('Paste the whole agreement, clause numbers and all.')} />
                 </label>
                 <div className="dialog__actions">
-                  <span className="dialog__count num">{text.trim() ? `${text.trim().split(/\s+/).length} words` : ''}</span>
-                  <button type="button" className="btn btn--quiet" onClick={dismiss}>Cancel</button>
-                  <button type="submit" className="btn btn--primary" disabled={text.trim().length < 80}>Check this text</button>
+                  <span className="dialog__count num">{text.trim() ? t('{n} words', { n: text.trim().split(/\s+/).length }) : ''}</span>
+                  <button type="button" className="btn btn--quiet" onClick={dismiss}>{t('Cancel')}</button>
+                  <button type="submit" className="btn btn--primary" disabled={text.trim().length < 80}>{t('Check this text')}</button>
                 </div>
               </form>
             )}
@@ -95,12 +97,12 @@ export function AnalyzeDialog() {
             {phase.kind === 'error' && (
               <div role="alert">
                 <div className="dialog__head">
-                  <h2 id="dialog-title" className="dialog__title">That didn’t work</h2>
-                  <button type="button" className="icon-btn" onClick={dismiss} aria-label="Close"><Icon name="close" /></button>
+                  <h2 id="dialog-title" className="dialog__title">{t('That didn’t work')}</h2>
+                  <button type="button" className="icon-btn" onClick={dismiss} aria-label={t('Close')}><Icon name="close" /></button>
                 </div>
                 <p className="dialog__text">{phase.message}</p>
                 <div className="dialog__actions">
-                  <button type="button" className="btn btn--primary" onClick={dismiss}>OK</button>
+                  <button type="button" className="btn btn--primary" onClick={dismiss}>{t('OK')}</button>
                 </div>
               </div>
             )}
@@ -115,6 +117,7 @@ export function AnalyzeDialog() {
 export function DropOverlay() {
   const { runFile, phase } = useAnalyzer()
   const [active, setActive] = useState(false)
+  const { t } = useT()
   useEffect(() => {
     let depth = 0
     const hasFiles = (e: DragEvent) => Array.from(e.dataTransfer?.types ?? []).includes('Files')
@@ -156,8 +159,8 @@ export function DropOverlay() {
         <motion.div className="drop-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} aria-hidden="true">
           <div className="drop-overlay__frame">
             <Icon name="upload" size={32} />
-            <p className="drop-overlay__title">Drop to check this agreement</p>
-            <p className="drop-overlay__hint">PDF, scan, photo, Word or text. It stays on this device.</p>
+            <p className="drop-overlay__title">{t('Drop to check this agreement')}</p>
+            <p className="drop-overlay__hint">{t('PDF, scan, photo, Word or text. It stays on this device.')}</p>
           </div>
         </motion.div>
       )}

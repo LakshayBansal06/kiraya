@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 
 /**
  * The page's signature surface: Indian non-judicial e-stamp paper. A guilloche band,
@@ -23,15 +23,16 @@ export function StampPaper({ serial, state, children, className = '', compact = 
 }
 
 export function Seal({ size = 56 }: { size?: number }) {
+  const ring = `seal-ring-${useId().replace(/:/g, '')}`
   return (
     <svg className="seal" width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
       <defs>
-        <path id="seal-ring" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0" />
+        <path id={ring} d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0" />
       </defs>
       <circle cx="50" cy="50" r="47" className="seal__outer" />
       <circle cx="50" cy="50" r="27" className="seal__inner" />
       <text className="seal__ring">
-        <textPath href="#seal-ring">KIRAYA ✶ RENT AGREEMENT ✶ CHECKED ✶</textPath>
+        <textPath href={`#${ring}`}>KIRAYA ✶ RENT AGREEMENT ✶ CHECKED ✶</textPath>
       </text>
       <text x="50" y="58" textAnchor="middle" className="seal__k">K</text>
     </svg>

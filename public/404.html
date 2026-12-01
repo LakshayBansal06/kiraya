@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Kiraya</title>
+    <meta name="robots" content="noindex" />
+    <script>
+      // GitHub Pages has no server-side routing. Pages that are not pre-rendered (such as a
+      // report) land here: remember the path and hand over to the app, which restores it.
+      try {
+        sessionStorage.setItem('kiraya.redirect', location.pathname + location.search)
+      } catch (e) {}
+      location.replace('/kiraya/')
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -28,3 +28,4 @@ eval/.cache/
 .impeccable/
 test-results/
 playwright-report/
+.lighthouseci/

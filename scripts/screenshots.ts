@@ -6,7 +6,7 @@
 import { chromium, type Page } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
 
-const BASE = process.env.BASE_URL ?? 'http://localhost:4173/'
+const BASE = process.env.BASE_URL ?? 'http://localhost:4173/kiraya/'
 mkdirSync('docs', { recursive: true })
 
 const browser = await chromium.launch()
@@ -41,7 +41,7 @@ async function settle(page: Page) {
   await settle(page)
   await page.screenshot({ path: 'docs/home.png' })
   await page.getByRole('button', { name: /New Delhi/ }).click()
-  await page.waitForURL(/#\/report\//)
+  await page.waitForURL(/\/report\//)
   await settle(page)
   await page.screenshot({ path: 'docs/report.png' })
   await page.getByRole('button', { name: 'Contract Act s. 28' }).first().click().catch(() => {})
@@ -53,7 +53,7 @@ async function settle(page: Page) {
   const page = await open(1440, 900, 'dark')
   await page.goto(BASE)
   await page.getByRole('button', { name: /Mumbai/ }).click()
-  await page.waitForURL(/#\/report\//)
+  await page.waitForURL(/\/report\//)
   await settle(page)
   await page.screenshot({ path: 'docs/report-dark.png' })
   await page.close()
