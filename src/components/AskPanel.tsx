@@ -115,7 +115,7 @@ export function AskPanel({ report }: { report: Report }) {
             </p>
           ) : local.state === 'loading' ? (
             <>
-              <p className="model-card__text">{t('Downloading and compiling the model. This happens once; later visits load from cache.')}</p>
+              <p className="model-card__text">{t('Downloading and compiling the model. Later visits load it from the browser cache.')}</p>
               <div className="meter">
                 <span className="meter__fill" style={{ transform: `scaleX(${local.progress})` }} />
               </div>
@@ -137,6 +137,10 @@ export function AskPanel({ report }: { report: Report }) {
             </>
           )}
         </div>
+      )}
+
+      {mode === 'local' && local.state === 'ready' && (local.storage === 'denied' || local.storage === 'unavailable') && (
+        <p className="model-card__sub">{t('Your browser may delete the model if this device runs low on space; it would then download again.')}</p>
       )}
 
       {turns.length === 0 ? (

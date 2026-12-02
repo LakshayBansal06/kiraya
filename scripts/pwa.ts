@@ -2,10 +2,12 @@ import type { Plugin } from 'vite'
 
 /** Files bigger than this are fetched on demand instead of precached at install. */
 const PRECACHE_LIMIT = 700 * 1024
+/** The PDF reader's worker and the small chunk that holds its URL: without both, a PDF cannot be read offline. */
+const PDF_WORKER = /pdf\.worker.*\.m?js$/
 
 /**
  * Writes the service worker at build time, versioned by the build so each deploy replaces the
- * previous cache. The app shell and page chunks are precached; heavier assets (OCR, PDF, the
+ * previous cache. The app shell and page chunks are precached; heavier assets (the
  * on-device models' workers) are cached the first time they are used. The 27 MB WebAssembly
  * runtime and model weights are left to the browser and to the libraries' own caches.
  */
@@ -19,8 +21,11 @@ export function serviceWorker(): Plugin {
     },
     generateBundle(_, bundle) {
       const precache = Object.values(bundle)
-        .filter((f) => /\.(js|css)$/.test(f.fileName) && !/worker/.test(f.fileName))
-        .filter((f) => (f.type === 'chunk' ? f.code.length : String(f.source).length) <= PRECACHE_LIMIT)
+        .filter(
+          (f) =>
+            PDF_WORKER.test(f.fileName) ||
+            (/\.(js|css)$/.test(f.fileName) && !/worker/.test(f.fileName) && (f.type === 'chunk' ? f.code.length : String(f.source).length) <= PRECACHE_LIMIT),
+        )
         .map((f) => base + f.fileName)
       const version = Date.now().toString(36)
       const shell = [base, `${base}manifest.webmanifest`, `${base}favicon.svg`, `${base}icon-192.png`]

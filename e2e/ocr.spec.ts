@@ -41,6 +41,24 @@ test('a text PDF is read and checked', async ({ page, browser }) => {
   await expect(page.getByText('No registration, though Maharashtra requires it').first()).toBeVisible()
 })
 
+test('a text PDF is read offline, on a device that has never opened one', async ({ page, context, browser }) => {
+  const dir = mkdtempSync(join(tmpdir(), 'kiraya-'))
+  const maker = await browser.newPage()
+  await maker.setContent(html)
+  const pdf = join(dir, 'offline.pdf')
+  writeFileSync(pdf, await maker.pdf({ format: 'A4' }))
+  await maker.close()
+
+  await page.goto('./')
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
+  await page.reload()
+  await context.setOffline(true)
+  await page.reload()
+  await page.locator('input[type=file]').setInputFiles(pdf)
+  await expect(page).toHaveURL(/\/report\//, { timeout: 30_000 })
+  await expect(page.getByText('Landlord may cut water or electricity').first()).toBeVisible()
+})
+
 test('a photo of an agreement is read with OCR', async ({ page, browser }) => {
   test.setTimeout(120_000)
   const dir = mkdtempSync(join(tmpdir(), 'kiraya-'))

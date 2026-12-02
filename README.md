@@ -29,7 +29,7 @@ Most AI agreement checkers paste the document into a chatbot and show its opinio
 | **Answers questions** | Instant (no AI at all) or on-device Qwen2.5. Both free. |
 | **Drafts the ask** | Copy or download a polite request letter listing every change, clause by clause. |
 | **Speaks Hindi** | One tap switches the whole interface, the findings, the questions to ask and the request letter to Hindi. Questions can be typed in Hindi: a legal glossary maps them onto the English law for retrieval. The law itself stays in the original English, as it is the authoritative text. |
-| **Works offline** | Installable as an app. After one visit it opens without a connection; the checks run on the device anyway. |
+| **Works offline** | Installable as an app. After one visit it opens, and checks PDFs, Word files and pasted text, without a connection. Scanned pages and photos need one first, to fetch the OCR data. The optional on-device model asks the browser for persistent storage, so it is less likely to be evicted when space runs low. |
 | **Learns from mistakes** | “Was this flag right?” on every finding. A wrong flag can be sent as a pre-filled GitHub issue, so real disagreements grow the benchmark. |
 
 ![Report page: verdict stamp, key terms with a deposit gauge, the agreement on stamp paper and the findings rail](docs/report.png)
@@ -118,8 +118,8 @@ The engineering is finished. What is missing now is evidence, and only people ca
 | --- | --- |
 | Lint, zero warnings | `npm run lint` |
 | Types | `npx tsc -b` |
-| 37 unit tests: parsers, segmentation, rules on all samples, state-filtered retrieval, grounded answers, the on-device safety net, the anonymiser, the classifier, and Hindi coverage of every rule and provision | `npm test` |
-| 36 end-to-end tests on desktop and phone, including a real PDF upload, an OCR’d photo, the contribution flow, Hindi, deep links and opening offline | `npm run e2e` |
+| 41 unit tests: parsers, segmentation, rules on all samples, state-filtered retrieval, grounded answers, the on-device safety net, the anonymiser, the classifier, persistent storage, and Hindi coverage of every rule and provision | `npm test` |
+| 37 end-to-end tests on desktop and phone, including a real PDF upload, an OCR’d photo, the contribution flow, Hindi, deep links and opening offline | `npm run e2e` |
 | Accessibility: axe WCAG 2.1 AA on every page, in light and dark | part of `npm run e2e` |
 | Lighthouse budgets: performance 0.9, accessibility 0.95, best practices 0.95, SEO 0.9 (currently 99 to 100 on every page) | `npm run lighthouse` after `npm run build` |
 

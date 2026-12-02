@@ -1,5 +1,6 @@
 import type { WebWorkerMLCEngine } from '@mlc-ai/web-llm'
 import { useSyncExternalStore } from 'react'
+import { requestPersistence, type Persistence } from './persist'
 
 /**
  * Free generation: a small open model (Qwen2.5 Instruct) compiled for WebGPU by MLC and
@@ -15,7 +16,7 @@ export type LocalStatus =
   | { state: 'unsupported'; reason: string }
   | { state: 'idle' }
   | { state: 'loading'; progress: number; text: string }
-  | { state: 'ready'; model: LocalModelKey }
+  | { state: 'ready'; model: LocalModelKey; storage: Persistence | null }
   | { state: 'error'; message: string }
 
 let status: LocalStatus = { state: 'idle' }
@@ -58,6 +59,12 @@ export async function loadLocalModel(key: LocalModelKey) {
     const support = await checkSupport()
     if (!support.ok) return
     set({ state: 'loading', progress: 0, text: 'Preparing' })
+    // Not awaited: Firefox shows a prompt, and an unanswered one must not hold up the download.
+    let storage: Persistence | null = null
+    void requestPersistence().then((p) => {
+      storage = p
+      if (status.state === 'ready') set({ ...status, storage: p })
+    })
     try {
       const { CreateWebWorkerMLCEngine } = await import('@mlc-ai/web-llm')
       if (engine) await engine.unload()
@@ -65,7 +72,7 @@ export async function loadLocalModel(key: LocalModelKey) {
       engine = await CreateWebWorkerMLCEngine(new Worker(new URL('./llm.worker.ts', import.meta.url), { type: 'module' }), support.f16 ? model.f16 : model.f32, {
         initProgressCallback: (r) => set({ state: 'loading', progress: r.progress, text: r.text }),
       })
-      set({ state: 'ready', model: key })
+      set({ state: 'ready', model: key, storage })
     } catch (e) {
       engine = null
       set({ state: 'error', message: (e as Error).message || 'The model could not load.' })
