@@ -29,6 +29,15 @@ for (const theme of ['light', 'dark'] as const) {
     await page.getByRole('button', { name: /Mumbai/ }).click()
     await expect(page).toHaveURL(/\/report\//)
     await page.waitForLoadState('networkidle')
+    // Entry fades still run with reduced motion; a half-faded frame would be measured as low contrast.
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const faded = [...document.querySelectorAll('.stamp, .finding, .finding__body, #main > div')]
+          return faded.length > 2 && faded.every((e) => getComputedStyle(e).opacity === '1')
+        }),
+      )
+      .toBe(true)
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
     const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')
     expect(serious.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(', ')}`)).toEqual([])
